@@ -172,8 +172,8 @@
       <span class="script">Fan Shop</span>
     </a>
     <nav class="main" id="main-nav">
-      <a href="#shelf" data-tab="support">Donate</a>
-      <a href="#shelf" data-tab="merch">Official Merch</a>
+      <a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate</a>
+      <a href="#shelf">Official Merch</a>
       <a href="#platform">The Platform</a>
       <a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Volunteer</a>
       <a href="#about">Share</a>
@@ -222,7 +222,7 @@
         <div class="pre">This holiday season</div>
         <h1>GIVE TO THE MOVEMENT</h1>
         <div class="sub">Every dollar goes straight to the official campaign on ActBlue</div>
-        <a class="cta" href="#shelf" data-tab="support">Donate Now</a>
+        <a class="cta" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate Now</a>
       </div>
     </div>
 
@@ -260,8 +260,7 @@
   <!-- SHELF -->
   <section class="shelf" id="shelf">
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-support" aria-selected="true" data-tab="support">Support</button>
-      <button class="tab" role="tab" id="tab-merch" aria-selected="false" data-tab="merch">Official Merch</button>
+      <button class="tab" role="tab" id="tab-merch" aria-selected="true" data-tab="merch">Official Merch</button>
     </div>
     <div class="carousel">
       <button class="arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -336,7 +335,7 @@
   <button class="close" id="close-search" aria-label="Close search">×</button>
   <input id="search-input" type="search" placeholder="Search…" autocomplete="off">
   <div class="results" id="results"></div>
-  <div class="hint" id="hint">Try "mug", "25" or "volunteer"</div>
+  <div class="hint" id="hint">Try "mug" or "cufflinks"</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -347,14 +346,6 @@
   var STORE = "https://a856-citystore.nyc.gov";
 
   // --- Product art (original SVG drawings) ---
-  function medal(amount){
-    return '<svg viewBox="0 0 200 250"><circle cx="100" cy="118" r="78" fill="#C9A66B"/><circle cx="100" cy="118" r="66" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'
-      + '<circle cx="100" cy="118" r="58" fill="#B8955A"/>'
-      + '<text x="100" y="' + (amount.length > 4 ? 128 : 134) + '" text-anchor="middle" font-family="Cinzel, serif" font-size="' + (amount.length > 4 ? 26 : 44) + '" fill="#fff">' + amount + '</text>'
-      + '<text x="100" y="78" text-anchor="middle" font-family="Cinzel, serif" font-size="11" letter-spacing="3" fill="#fff">GIVE</text>'
-      + '<text x="100" y="168" text-anchor="middle" font-family="Cinzel, serif" font-size="11" letter-spacing="3" fill="#fff">NYC</text>'
-      + '<path d="M70 190l-14 46 22-10 12 20 10-50zM130 190l14 46-22-10-12 20-10-50z" fill="#C8202F"/></svg>';
-  }
   var ART = {
     mug: '<svg viewBox="0 0 200 250"><ellipse cx="96" cy="206" rx="70" ry="8" fill="#000" opacity=".08"/><path d="M36 70h120v118a18 18 0 0 1-18 18H54a18 18 0 0 1-18-18z" fill="#1F3F95"/><ellipse cx="96" cy="70" rx="60" ry="9" fill="#173378"/><path d="M156 96h12a26 26 0 0 1 0 52h-12" fill="none" stroke="#1F3F95" stroke-width="12"/><text x="96" y="142" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="3" fill="#fff">MAYOR</text></svg>',
     cufflinks: '<svg viewBox="0 0 200 250"><g><circle cx="70" cy="120" r="34" fill="#C9A66B"/><circle cx="70" cy="120" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="64" y="150" width="12" height="30" fill="#a8874e"/><ellipse cx="70" cy="184" rx="18" ry="6" fill="#C9A66B"/></g><g><circle cx="134" cy="110" r="34" fill="#C9A66B"/><circle cx="134" cy="110" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="128" y="140" width="12" height="30" fill="#a8874e"/><ellipse cx="134" cy="174" rx="18" ry="6" fill="#C9A66B"/></g></svg>',
@@ -364,15 +355,6 @@
   };
 
   var DATA = {
-    support: [
-      {name:"Contribution", price:"$10", via:"via ActBlue", href:ACT + "?amount=10", art:medal("$10"), tags:"donate 10"},
-      {name:"Contribution", price:"$25", via:"via ActBlue", href:ACT + "?amount=25", art:medal("$25"), tags:"donate 25"},
-      {name:"Contribution", price:"$50", via:"via ActBlue", href:ACT + "?amount=50", art:medal("$50"), tags:"donate 50"},
-      {name:"Contribution", price:"$100", via:"via ActBlue", href:ACT + "?amount=100", art:medal("$100"), tags:"donate 100"},
-      {name:"Contribution", price:"$250", via:"via ActBlue", href:ACT + "?amount=250", art:medal("$250"), tags:"donate 250"},
-      {name:"Choose Your Amount", price:"Any amount", via:"via ActBlue", href:ACT, art:medal("ANY"), tags:"donate other custom"},
-      {name:"Volunteer Sign-Up", price:"Free", via:"zohranfornyc.com", href:"https://www.zohranfornyc.com/", art:ART.hand, tags:"volunteer email sign up"}
-    ],
     merch: [
       {name:"Mayor Zohran Mamdani Mug", price:"$10.00", via:"NYC CityStore", href:STORE + "/products/mayor-zohran-mamdani-mug", art:ART.mug, tags:"mug cup"},
       {name:"Mayor's Office Cufflinks", price:"$38.00", via:"NYC CityStore", href:STORE + "/products/mayors-cufflinks-22002", art:ART.cufflinks, tags:"cufflinks gold"},
@@ -383,7 +365,7 @@
 
   // --- Carousel ---
   var track = document.getElementById("track"), prev = document.querySelector(".arrow.prev"), next = document.querySelector(".arrow.next");
-  var current = "support", index = 0;
+  var current = "merch", index = 0;
   function perView(){ var w = window.innerWidth; return w <= 900 ? 2 : w <= 1100 ? 3 : 5; }
   function render(){
     track.innerHTML = DATA[current].map(function(p){
@@ -437,7 +419,7 @@
 
   // --- Search ---
   var search = document.getElementById("search"), input = document.getElementById("search-input"), results = document.getElementById("results"), hint = document.getElementById("hint");
-  var ALL = DATA.support.concat(DATA.merch);
+  var ALL = DATA.merch;
   function openSearch(){ search.classList.add("open"); input.value = ""; results.innerHTML = ""; hint.style.display = "block"; setTimeout(function(){ input.focus(); }, 30); }
   function closeSearch(){ search.classList.remove("open"); }
   document.getElementById("open-search").addEventListener("click", openSearch);

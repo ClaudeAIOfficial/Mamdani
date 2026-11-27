@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Apple, Small Donors — An Unofficial Mamdani Fan Site</title>
+<meta name="description" content="An unofficial, fan-made page for supporters of NYC Mayor Zohran Mamdani. We collect no money; every button goes to official pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE6; --paper-2:#EAE3D6; --ink:#151515; --muted:#5b5750;
+    --red:#D9412B; --teal:#0F4C47; --line:#151515;
+    --display:"Fraunces", Georgia, serif;
+    --body:"Inter Tight", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+  /* Unofficial banner */
+  .unofficial{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:9px 16px}
+  .unofficial b{color:#FFB4A6}
+
+  /* Nav */
+  header.nav{border-bottom:2px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.01em}
+  .logo span{color:var(--red)}
+  .links{display:flex;gap:28px;align-items:center}
+  .links a{text-decoration:none;font-weight:600;font-size:15px}
+  .links a:hover{color:var(--red)}
+  .menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:none;box-shadow:none}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ghost{background:transparent}
+  .arrow{font-size:.95em}
+
+  /* Hero */
+  .hero{padding:72px 0 64px;border-bottom:2px solid var(--line);position:relative;overflow:hidden}
+  .kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin-bottom:28px}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,8.5vw,112px);line-height:.92;letter-spacing:-.03em;max-width:11ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p.lede{font-size:20px;max-width:560px;margin:28px 0 36px;color:#2b2925}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .stamp{position:absolute;right:4%;top:70px;width:220px;height:220px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);background:var(--paper-2)}
+  .stamp div{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;padding:20px}
+  .stamp small{display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--muted)}
+
+  /* Ticker */
+  .ticker{background:var(--teal);color:var(--paper);border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap}
+  .ticker-track{display:inline-block;padding:14px 0;animation:scroll 32s linear infinite;font-family:var(--display);font-weight:500;font-size:22px}
+  .ticker-track span{margin:0 28px}
+  .ticker-track span::after{content:"✦";margin-left:56px;color:#FFB4A6}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  section{padding:88px 0;border-bottom:2px solid var(--line)}
+  .eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.02em;margin-bottom:20px}
+  .sub{max-width:620px;color:#33302b;font-size:18px}
+
+  /* Donate */
+  .donate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:44px}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:32px;box-shadow:8px 8px 0 var(--ink)}
+  .amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 22px}
+  .amt{font:700 20px var(--body);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 0;cursor:pointer;transition:background .12s,color .12s}
+  .amt:hover{background:var(--paper-2)}
+  .amt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .card .btn{width:100%;justify-content:center;font-size:17px;padding:16px}
+  .fine{font-size:13px;color:var(--muted);margin-top:14px}
+  .checklist{list-style:none;display:grid;gap:18px}
+  .checklist li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+  .checklist .n{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;background:var(--paper-2)}
+  .checklist h3{font-size:18px;margin-bottom:2px}
+  .checklist p{color:#3c3832;font-size:16px}
+
+  /* Merch */
+  .merch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+  .tile{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .tile .art{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2px solid var(--ink)}
+  .tile .art svg{width:46%;height:auto}
+  .tile .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .tile h3{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .tile p{font-size:15px;color:#3c3832}
+  .tile .go{margin-top:auto;padding-top:12px;font-weight:700;font-size:15px}
+  .note{margin-top:28px;font-size:15px;color:var(--muted);max-width:720px}
+
+  /* Platform */
+  .planks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+  .plank{padding:32px 28px;border-right:2px solid var(--ink)}
+  .plank:last-child{border-right:none}
+  .plank .big{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--teal);margin-bottom:12px}
+  .plank h3{font-size:19px;margin-bottom:6px}
+  .plank p{font-size:15px;color:#3c3832}
+
+  /* Share */
+  .share{background:var(--red);color:#fff}
+  .share h2{color:#fff}
+  .share .sub{color:#fff;opacity:.92}
+  .share .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .share .btn{border-color:#fff}
+  .share .btn:hover{box-shadow:4px 4px 0 #fff}
+  .share .btn-white{background:#fff;color:var(--ink)}
+  .share .btn-outline{background:transparent;color:#fff}
+
+  /* Footer */
+  footer{padding:48px 0 28px}
+  .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
+  .disclaimer{max-width:520px;font-size:13.5px;line-height:1.6;color:#3c3832;border-left:4px solid var(--red);padding-left:16px}
+  .disclaimer strong{color:var(--ink)}
+  .foot-links{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .foot-links a{text-decoration:none}
+  .foot-links a:hover{color:var(--red)}
+
+  /* Floating fan-shop tag, bottom-left */
+  .fan-tag{position:fixed;left:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--paper);border-radius:14px;padding:10px 14px;font-size:12.5px;line-height:1.35;max-width:270px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .fan-tag b{display:block;font-size:13px;color:#FFB4A6;letter-spacing:.04em;text-transform:uppercase}
+  .fan-tag button{position:absolute;top:4px;right:6px;background:none;border:none;color:var(--paper);opacity:.6;cursor:pointer;font-size:16px;line-height:1}
+  .fan-tag button:hover{opacity:1}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s ease;z-index:60}
+  .toast.show{transform:translate(-50%,0)}
+
+  .to-top{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+  .to-top.show{opacity:1;pointer-events:auto}
+
+  @media (max-width:900px){
+    .stamp{display:none}
+    .donate-grid,.merch-grid,.planks{grid-template-columns:1fr}
+    .plank{border-right:none;border-bottom:2px solid var(--ink)}
+    .plank:last-child{border-bottom:none}
+    .menu-btn{display:block}
+    .links{display:none;position:absolute;left:0;right:0;top:110px;background:var(--paper);flex-direction:column;align-items:flex-start;padding:20px 24px;border-bottom:2px solid var(--line);z-index:30}
+    .links.open{display:flex}
+    section{padding:64px 0}
+    footer{padding-bottom:110px}
+  }
+</style>
+</head>
+<body>
+
+<div class="unofficial" role="note">Unofficial fan site · <b>Not affiliated with Zohran Mamdani, his campaign, or the City of New York</b></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Big Apple<span>,</span> Small Donors</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="links" id="nav-links">
+      <a href="#donate">Donate</a>
+      <a href="#merch">Official merch</a>
+      <a href="#platform">The platform</a>
+      <a href="#share">Share</a>
+      <a class="btn btn-red" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate <span class="arrow">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-bottom:2px solid var(--line);padding:72px 0 64px">
+    <div class="wrap">
+      <span class="kicker">Fan-made · For New Yorkers, by fans</span>
+      <h1>A city we can <em>afford</em> to live in.</h1>
+      <p class="lede">A fan page for supporters of New York City's 112th mayor, Zohran Mamdani. We don't sell anything and we never touch your money. Every button here sends you straight to the official page.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#donate">Chip in <span class="arrow">↓</span></a>
+        <a class="btn btn-ghost" href="#merch">Find official merch <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <div class="stamp" aria-hidden="true"><div>100% fan&nbsp;made<small>0% money collected</small></div></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Fast &amp; free buses</span><span>Universal childcare</span><span>Freeze the rent</span><span>Small donors, big city</span>
+      <span>Fast &amp; free buses</span><span>Universal childcare</span><span>Freeze the rent</span><span>Small donors, big city</span>
+    </div>
+  </div>
+
+  <section id="donate">
+    <div class="wrap">
+      <div class="eyebrow">Support</div>
+      <h2>Give directly. Skip the middleman.</h2>
+      <p class="sub">Pick an amount and you'll land on the official ActBlue page for <strong>Zohran for NYC 2029</strong>, his campaign committee. You enter your details and pay there. This site never sees any of it.</p>
+
+      <div class="donate-grid">
+        <div class="card">
+          <h3 style="font-family:var(--display);font-size:26px;font-weight:800">Choose an amount</h3>
+          <div class="amounts" role="group" aria-label="Donation amount">
+            <button class="amt" data-amt="10" aria-pressed="false">$10</button>
+            <button class="amt" data-amt="25" aria-pressed="true">$25</button>
+            <button class="amt" data-amt="50" aria-pressed="false">$50</button>
+            <button class="amt" data-amt="100" aria-pressed="false">$100</button>
+            <button class="amt" data-amt="250" aria-pressed="false">$250</button>
+            <button class="amt" data-amt="" aria-pressed="false">Other</button>
+          </div>
+          <a id="donate-go" class="btn btn-red" href="https://secure.actblue.com/donate/web_ms_zm?amount=25" target="_blank" rel="noopener noreferrer">Donate $25 on ActBlue <span class="arrow">↗</span></a>
+          <p class="fine">Opens secure.actblue.com in a new tab. Contribution limits and eligibility rules are set by NYC and New York State law and are shown on the ActBlue page.</p>
+        </div>
+
+        <ol class="checklist">
+          <li><span class="n">1</span><div><h3>Check the address bar</h3><p>Real donations go to <strong>secure.actblue.com</strong>. If a "Mamdani store" asks for your card on its own site, close the tab.</p></div></li>
+          <li><span class="n">2</span><div><h3>Prefer mail?</h3><p>The campaign accepts checks made out to Zohran for NYC 2029, 33 Park Pl, #256, New York, NY 10007.</p></div></li>
+          <li><span class="n">3</span><div><h3>Time counts too</h3><p>Volunteering and showing up help just as much as money. Sign up on the official site.</p>
+            <a class="btn btn-ghost" style="margin-top:12px;padding:10px 18px;font-size:14px" href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">zohranfornyc.com <span class="arrow">↗</span></a></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="eyebrow">Official merch</div>
+      <h2>Want the gear? Buy it from the source.</h2>
+      <p class="sub">The campaign doesn't sell merch. Official Mayor Mamdani items come from the City of New York's own <strong>CityStore</strong>. These tiles link straight there.</p>
+
+      <div class="merch-grid">
+        <a class="tile" href="https://a856-citystore.nyc.gov/collections/office-of-the-mayor" target="_blank" rel="noopener noreferrer">
+          <div class="art" style="background:#E7DCCB">
+            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><path d="M18 22h66v52a14 14 0 0 1-14 14H32a14 14 0 0 1-14-14z" fill="#0F4C47"/><path d="M84 34h8a12 12 0 0 1 0 24h-8"/><path d="M38 8c0 6-6 6-6 12M54 8c0 6-6 6-6 12M70 8c0 6-6 6-6 12" stroke-linecap="round"/></svg>
+          </div>
+          <div class="body"><h3>Office of the Mayor</h3><p>The CityStore's mayoral collection, including the Mayor Zohran Mamdani mug.</p><span class="go">Shop on CityStore ↗</span></div>
+        </a>
+        <a class="tile" href="https://a856-citystore.nyc.gov/" target="_blank" rel="noopener noreferrer">
+          <div class="art" style="background:#F2C9BF">
+            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><path d="M40 12 22 22 10 44l16 8 6-10v48h56V42l6 10 16-8-12-22-18-10c-2 8-10 12-20 12S42 20 40 12z" fill="#D9412B"/></svg>
+          </div>
+          <div class="body"><h3>All of CityStore</h3><p>Official NYC goods, sold by the city. Every purchase goes to the City of New York.</p><span class="go">Browse CityStore ↗</span></div>
+        </a>
+        <a class="tile" href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">
+          <div class="art" style="background:#CFE0DC">
+            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><rect x="14" y="20" width="92" height="60" rx="10" fill="#F4EFE6"/><path d="M14 34h92" /><circle cx="26" cy="27" r="2.5" fill="#151515"/><circle cx="36" cy="27" r="2.5" fill="#151515"/><path d="M30 50h40M30 62h60" stroke-linecap="round"/></svg>
+          </div>
+          <div class="body"><h3>The campaign</h3><p>Updates, volunteer sign-ups and the official donate page from Zohran for NYC.</p><span class="go">Visit official site ↗</span></div>
+        </a>
+      </div>
+      <p class="note">Heads-up: lots of third-party Mamdani shirts are sold on Etsy, Amazon and in tourist shops. Those sellers keep the money. None of it goes to the campaign.</p>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="eyebrow">Why fans are fans</div>
+      <h2>The big three.</h2>
+      <p class="sub">The affordability agenda he ran on, in a nutshell. For the details and the latest, go to the official sources.</p>
+      <div class="planks">
+        <div class="plank"><div class="big">$0</div><h3>Fast, free buses</h3><p>Making city buses fare-free and faster, so getting around costs less.</p></div>
+        <div class="plank"><div class="big">0–5</div><h3>Universal childcare</h3><p>Free childcare for young kids, so families aren't priced out of the city.</p></div>
+        <div class="plank"><div class="big">0%</div><h3>Rent freeze</h3><p>Freezing rent on rent-stabilized apartments to keep homes affordable.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="share" class="share">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#fff;opacity:.85">Spread the word</div>
+      <h2>Send this to one friend.</h2>
+      <p class="sub">The best way to help that costs nothing: point people to the real donate page, not a knockoff store.</p>
+      <div class="row">
+        <button class="btn btn-white" id="copy-link">Copy link to this page</button>
+        <button class="btn btn-outline" id="copy-donate">Copy official donate link</button>
+        <button class="btn btn-outline" id="native-share" hidden>Share…</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="disclaimer"><strong>Unofficial fan site.</strong> This page is made by supporters and is not paid for, authorized or endorsed by Zohran Mamdani, Zohran for NYC 2029, or the City of New York. We sell nothing and collect no money or personal information. All donate and shop buttons go to official third-party pages: ActBlue for the campaign, CityStore for the city.</p>
+    <div class="foot-links">
+      <a href="#donate">Donate</a><a href="#merch">Merch</a><a href="#platform">Platform</a><a href="#top">Top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<aside class="fan-tag" id="fan-tag" role="note">
+  <button aria-label="Hide note" id="fan-tag-close">×</button>
+  <b>Fan shop · Unofficial</b>
+  Made by fans to help with donations. All money goes directly to the official campaign, never to us.
+</aside>
+
+<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var BASE = "https://secure.actblue.com/donate/web_ms_zm";
+
+  // Amount selector
+  var go = document.getElementById("donate-go");
+  document.querySelectorAll(".amt").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".amt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      var a = b.dataset.amt;
+      go.href = a ? BASE + "?amount=" + a : BASE;
+      go.innerHTML = (a ? "Donate $" + a : "Choose amount") + ' on ActBlue <span class="arrow">↗</span>';
+    });
+  });
+
+  // Mobile menu
+  var menuBtn = document.querySelector(".menu-btn"), links = document.getElementById("nav-links");
+  menuBtn.addEventListener("click", function(){
+    var open = links.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.textContent = open ? "Close" : "Menu";
+  });
+  links.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); menuBtn.textContent = "Menu"; });
+  });
+
+  // Toast
+  var toast = document.getElementById("toast"), t;
+  function say(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
+
+  function copy(text, msg){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ say(msg); }, function(){ fallback(text, msg); });
+    } else { fallback(text, msg); }
+  }
+  function fallback(text, msg){
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); say(msg); } catch(e){ say("Copy this: " + text); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById("copy-link").addEventListener("click", function(){ copy(location.href.split("#")[0], "Page link copied"); });
+  document.getElementById("copy-donate").addEventListener("click", function(){ copy(BASE, "Official donate link copied"); });
+
+  var ns = document.getElementById("native-share");
+  if (navigator.share) {
+    ns.hidden = false;
+    ns.addEventListener("click", function(){
+      navigator.share({ title: document.title, text: "Support Zohran Mamdani. Donate on the official page:", url: BASE }).catch(function(){});
+    });
+  }
+
+  // Fan tag dismiss
+  var tag = document.getElementById("fan-tag");
+  document.getElementById("fan-tag-close").addEventListener("click", function(){ tag.style.display = "none"; });
+
+  // Back to top
+  var top = document.getElementById("to-top");
+  window.addEventListener("scroll", function(){ top.classList.toggle("show", window.scrollY > 700); }, { passive:true });
+  top.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
+})();
+</script>
+</body>
+</html>

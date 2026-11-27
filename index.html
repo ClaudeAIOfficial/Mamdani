@@ -3,357 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Big Apple, Small Donors — An Unofficial Mamdani Fan Site</title>
-<meta name="description" content="An unofficial, fan-made page for supporters of NYC Mayor Zohran Mamdani. We collect no money; every button goes to official pages.">
+<title>Mamdani Fan Shop — Unofficial</title>
+<meta name="description" content="An unofficial, fan-made shop page for supporters of NYC Mayor Zohran Mamdani. We collect no money; every button goes to official pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F4EFE6; --paper-2:#EAE3D6; --ink:#151515; --muted:#5b5750;
-    --red:#D9412B; --teal:#0F4C47; --line:#151515;
-    --display:"Fraunces", Georgia, serif;
-    --body:"Inter Tight", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --gold:#A6875A; --gold-dk:#8A6E44; --ink:#1d1d1d; --muted:#6f6f6f; --grey:#EDEDED;
+    --red:#C8202F; --cobalt:#1F3F95; --line:#e6e6e6;
+    --serif:"Cinzel", "Trajan Pro", Georgia, serif;
+    --script:"Pinyon Script", cursive;
+    --sans:"Lato", "Helvetica Neue", Arial, sans-serif;
+    --body-serif:"Cormorant Garamond", Georgia, serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{max-width:100%}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  body{background:#fff;color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-  /* Unofficial banner */
-  .unofficial{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:9px 16px}
-  .unofficial b{color:#FFB4A6}
+  /* Announcement bar */
+  .announce{text-align:center;font-size:13px;color:var(--gold-dk);line-height:1.7;padding:6px 12px 4px;text-transform:uppercase;letter-spacing:.02em}
+  .announce strong{color:var(--red);font-weight:700}
+  .announce a{text-decoration:underline;text-underline-offset:2px}
 
-  /* Nav */
-  header.nav{border-bottom:2px solid var(--line)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.01em}
-  .logo span{color:var(--red)}
-  .links{display:flex;gap:28px;align-items:center}
-  .links a{text-decoration:none;font-weight:600;font-size:15px}
-  .links a:hover{color:var(--red)}
-  .menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}
+  /* Header */
+  header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:50}
+  .hdr{max-width:1340px;margin:0 auto;padding:14px 28px 20px;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:48px;position:relative}
+  .logo{display:block;position:relative;width:210px;height:68px;color:var(--gold)}
+  .logo .word{font-family:var(--serif);font-size:38px;letter-spacing:.16em;font-weight:500;line-height:1;position:absolute;top:4px;left:0}
+  .logo .script{font-family:var(--script);font-size:38px;position:absolute;left:58px;top:26px;color:#3b3b3b;line-height:1;white-space:nowrap}
+  .util{position:absolute;right:28px;top:10px;display:flex;align-items:center;gap:22px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .util a:hover{color:var(--gold)}
+  .icon-btn{background:none;border:none;cursor:pointer;display:grid;place-items:center;position:relative;color:var(--ink)}
+  .icon-btn svg{width:20px;height:20px}
+  .badge{position:absolute;top:-8px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;width:17px;height:17px;font-size:10px;display:grid;place-items:center;font-weight:700;letter-spacing:0}
+  nav.main{display:flex;gap:34px;justify-content:flex-start;padding-bottom:8px;flex-wrap:wrap}
+  nav.main a{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+  nav.main a:hover{color:var(--gold)}
+  nav.main a.hot{color:var(--red)}
+  .burger{display:none}
 
-  .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s}
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-  .btn:active{transform:none;box-shadow:none}
-  .btn-red{background:var(--red);color:#fff}
-  .btn-ink{background:var(--ink);color:var(--paper)}
-  .btn-ghost{background:transparent}
-  .arrow{font-size:.95em}
+  /* Hero slider */
+  .hero{position:relative;height:min(650px,62vw);min-height:440px;overflow:hidden;background:#b39a80}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:grid;place-items:center;text-align:center;color:#fff}
+  .slide.active{opacity:1;z-index:1}
+  .slide .bg{position:absolute;inset:0}
+  .slide .bg svg{width:100%;height:100%;display:block}
+  .slide .copy{position:relative;z-index:2;padding:0 24px;text-shadow:0 1px 12px rgba(0,0,0,.18)}
+  .slide .pre{font-size:15px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .slide h1,.slide h2{font-family:"Times New Roman", var(--body-serif), serif;font-weight:400;font-size:clamp(44px,6.4vw,86px);line-height:1.05;margin:26px 0 30px;letter-spacing:.01em}
+  .slide .sub{font-size:15px;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+  .cta{display:inline-block;margin-top:34px;background:#fff;color:var(--gold-dk);font-weight:700;font-size:15px;text-transform:uppercase;padding:16px 32px;transition:background .2s,color .2s}
+  .cta:hover{background:var(--ink);color:#fff}
+  .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3}
+  .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #222;background:#fff;cursor:pointer;padding:0}
+  .dot[aria-current="true"]{background:#222}
 
-  /* Hero */
-  .hero{padding:72px 0 64px;border-bottom:2px solid var(--line);position:relative;overflow:hidden}
-  .kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin-bottom:28px}
-  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,8.5vw,112px);line-height:.92;letter-spacing:-.03em;max-width:11ch}
-  .hero h1 em{font-style:normal;color:var(--red)}
-  .hero p.lede{font-size:20px;max-width:560px;margin:28px 0 36px;color:#2b2925}
-  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
-  .stamp{position:absolute;right:4%;top:70px;width:220px;height:220px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);background:var(--paper-2)}
-  .stamp div{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;padding:20px}
-  .stamp small{display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--muted)}
-
-  /* Ticker */
-  .ticker{background:var(--teal);color:var(--paper);border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap}
-  .ticker-track{display:inline-block;padding:14px 0;animation:scroll 32s linear infinite;font-family:var(--display);font-weight:500;font-size:22px}
-  .ticker-track span{margin:0 28px}
-  .ticker-track span::after{content:"✦";margin-left:56px;color:#FFB4A6}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-
-  section{padding:88px 0;border-bottom:2px solid var(--line)}
-  .eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-  h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.02em;margin-bottom:20px}
-  .sub{max-width:620px;color:#33302b;font-size:18px}
-
-  /* Donate */
-  .donate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:44px}
-  .card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:32px;box-shadow:8px 8px 0 var(--ink)}
-  .amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 22px}
-  .amt{font:700 20px var(--body);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 0;cursor:pointer;transition:background .12s,color .12s}
-  .amt:hover{background:var(--paper-2)}
-  .amt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  .card .btn{width:100%;justify-content:center;font-size:17px;padding:16px}
-  .fine{font-size:13px;color:var(--muted);margin-top:14px}
-  .checklist{list-style:none;display:grid;gap:18px}
-  .checklist li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
-  .checklist .n{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;background:var(--paper-2)}
-  .checklist h3{font-size:18px;margin-bottom:2px}
-  .checklist p{color:#3c3832;font-size:16px}
-
-  /* Merch */
-  .merch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
-  .tile{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s, box-shadow .15s}
-  .tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-  .tile .art{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2px solid var(--ink)}
-  .tile .art svg{width:46%;height:auto}
-  .tile .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .tile h3{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.01em}
-  .tile p{font-size:15px;color:#3c3832}
-  .tile .go{margin-top:auto;padding-top:12px;font-weight:700;font-size:15px}
-  .note{margin-top:28px;font-size:15px;color:var(--muted);max-width:720px}
+  /* Tabs + carousel */
+  .shelf{max-width:1340px;margin:0 auto;padding:34px 28px 60px}
+  .tabs{display:flex;gap:64px;padding-left:72px;margin-bottom:28px}
+  .tab{background:none;border:none;font-family:"Times New Roman", var(--body-serif), serif;font-size:19px;letter-spacing:.02em;text-transform:uppercase;color:#a9a9a9;cursor:pointer;padding:4px 0}
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .carousel{position:relative;padding:0 72px}
+  .track-wrap{overflow:hidden}
+  .track{display:flex;gap:24px;transition:transform .5s ease}
+  .card{flex:0 0 calc((100% - 96px)/5);text-align:center;display:block}
+  .card .img{background:var(--grey);aspect-ratio:300/375;display:grid;place-items:center;overflow:hidden}
+  .card .img svg{width:72%;height:auto;transition:transform .5s ease}
+  .card:hover .img svg{transform:scale(1.05)}
+  .card .name{margin-top:16px;font-size:16px;letter-spacing:.03em;font-weight:300}
+  .card .price{margin-top:6px;font-size:14px;color:var(--muted)}
+  .card .via{display:block;margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
+  .arrow{position:absolute;top:calc(50% - 60px);width:58px;height:62px;background:#f7f7f7;border:none;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .arrow:hover{background:#ececec}
+  .arrow svg{width:22px;height:22px}
+  .arrow:disabled{opacity:.35;cursor:default}
+  .arrow.prev{left:0}.arrow.next{right:0}
 
   /* Platform */
-  .planks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
-  .plank{padding:32px 28px;border-right:2px solid var(--ink)}
-  .plank:last-child{border-right:none}
-  .plank .big{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--teal);margin-bottom:12px}
-  .plank h3{font-size:19px;margin-bottom:6px}
-  .plank p{font-size:15px;color:#3c3832}
+  .platform{background:#f7f4ef;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .platform .inner{max-width:1180px;margin:0 auto;padding:80px 28px;text-align:center}
+  .sec-pre{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
+  .sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,44px);letter-spacing:.08em;margin:14px 0 50px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .col .num{font-family:var(--serif);font-size:44px;color:var(--gold)}
+  .col h3{font-family:var(--body-serif);font-weight:600;font-size:26px;margin:10px 0 8px}
+  .col p{font-size:15px;line-height:1.7;color:#4a4a4a;max-width:300px;margin:0 auto}
 
-  /* Share */
-  .share{background:var(--red);color:#fff}
-  .share h2{color:#fff}
-  .share .sub{color:#fff;opacity:.92}
-  .share .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-  .share .btn{border-color:#fff}
-  .share .btn:hover{box-shadow:4px 4px 0 #fff}
-  .share .btn-white{background:#fff;color:var(--ink)}
-  .share .btn-outline{background:transparent;color:#fff}
+  /* About */
+  .about{max-width:860px;margin:0 auto;padding:80px 28px;text-align:center}
+  .about p{font-family:var(--body-serif);font-size:22px;line-height:1.6;color:#333;margin-top:10px}
+  .about .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .btn-line{display:inline-block;border:1px solid var(--ink);padding:14px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;background:#fff;cursor:pointer;transition:background .2s,color .2s}
+  .btn-line:hover{background:var(--ink);color:#fff}
+  .btn-solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold)}
 
   /* Footer */
-  footer{padding:48px 0 28px}
-  .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
-  .disclaimer{max-width:520px;font-size:13.5px;line-height:1.6;color:#3c3832;border-left:4px solid var(--red);padding-left:16px}
+  footer{border-top:1px solid var(--line)}
+  .foot{max-width:1340px;margin:0 auto;padding:46px 28px 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+  .foot h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+  .foot ul{list-style:none;display:grid;gap:10px;font-size:14px;color:#555}
+  .foot ul a:hover{color:var(--gold)}
+  .disclaimer{font-size:13px;line-height:1.7;color:#555;border-left:3px solid var(--gold);padding-left:16px;max-width:460px}
   .disclaimer strong{color:var(--ink)}
-  .foot-links{display:flex;gap:22px;font-size:14px;font-weight:600}
-  .foot-links a{text-decoration:none}
-  .foot-links a:hover{color:var(--red)}
+  .copy-line{text-align:center;font-size:12px;color:#999;padding:0 28px 30px}
 
-  /* Floating fan-shop tag, bottom-left */
-  .fan-tag{position:fixed;left:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--paper);border-radius:14px;padding:10px 14px;font-size:12.5px;line-height:1.35;max-width:270px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-  .fan-tag b{display:block;font-size:13px;color:#FFB4A6;letter-spacing:.04em;text-transform:uppercase}
-  .fan-tag button{position:absolute;top:4px;right:6px;background:none;border:none;color:var(--paper);opacity:.6;cursor:pointer;font-size:16px;line-height:1}
-  .fan-tag button:hover{opacity:1}
+  /* Fixed: fan tag bottom-left, donate bubble bottom-right */
+  .fan-tag{position:fixed;left:18px;bottom:18px;z-index:60;background:#fff;border:1px solid var(--gold);padding:12px 30px 12px 14px;max-width:280px;font-size:12.5px;line-height:1.45;color:#333;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .fan-tag b{display:block;font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--gold-dk);margin-bottom:2px}
+  .fan-tag .x{position:absolute;top:4px;right:8px;background:none;border:none;font-size:18px;cursor:pointer;color:#888}
+  .bubble{position:fixed;right:22px;bottom:22px;z-index:60;width:66px;height:66px;border-radius:50%;background:#fff;border:1px solid #ddd;box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .2s}
+  .bubble:hover{transform:scale(1.06)}
+  .bubble svg{width:28px;height:28px;color:var(--red)}
+  .bubble .badge{top:-4px;right:-2px;width:auto;min-width:22px;height:22px;border-radius:11px;padding:0 6px;font-size:10px;letter-spacing:.04em}
 
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s ease;z-index:60}
-  .toast.show{transform:translate(-50%,0)}
+  /* Search overlay */
+  .search{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.98);display:none;flex-direction:column;align-items:center;padding:12vh 24px 24px}
+  .search.open{display:flex}
+  .search input{width:min(680px,100%);border:none;border-bottom:1px solid var(--ink);font:300 30px var(--sans);padding:10px 0;outline:none;background:transparent}
+  .search .results{width:min(680px,100%);margin-top:22px;display:grid;gap:4px}
+  .search .results a{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  .search .results a:hover{color:var(--gold)}
+  .search .results span{color:var(--muted);font-size:14px}
+  .search .close{position:absolute;top:24px;right:30px;background:none;border:none;font-size:32px;cursor:pointer}
+  .search .hint{margin-top:18px;color:var(--muted);font-size:14px}
 
-  .to-top{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
-  .to-top.show{opacity:1;pointer-events:auto}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s;z-index:90;visibility:hidden}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
 
+  @media (max-width:1100px){ .card{flex-basis:calc((100% - 48px)/3)} }
   @media (max-width:900px){
-    .stamp{display:none}
-    .donate-grid,.merch-grid,.planks{grid-template-columns:1fr}
-    .plank{border-right:none;border-bottom:2px solid var(--ink)}
-    .plank:last-child{border-bottom:none}
-    .menu-btn{display:block}
-    .links{display:none;position:absolute;left:0;right:0;top:110px;background:var(--paper);flex-direction:column;align-items:flex-start;padding:20px 24px;border-bottom:2px solid var(--line);z-index:30}
-    .links.open{display:flex}
-    section{padding:64px 0}
+    .hdr{grid-template-columns:1fr;gap:0;padding:12px 20px 14px}
+    .logo{margin:0 auto;transform:scale(.85)}
+    .util{position:static;justify-content:center;margin-top:10px}
+    .burger{display:block;position:absolute;left:18px;top:30px;background:none;border:none;cursor:pointer}
+    .burger svg{width:24px;height:24px}
+    nav.main{display:none;flex-direction:column;gap:18px;padding:18px 0 6px;align-items:center}
+    nav.main.open{display:flex}
+    .tabs{padding-left:0;justify-content:center;gap:32px}
+    .carousel{padding:0 44px}
+    .arrow{width:40px}
+    .card{flex-basis:calc((100% - 24px)/2)}
+    .cols,.foot{grid-template-columns:1fr}
+    .fan-tag{max-width:220px;font-size:11.5px}
     footer{padding-bottom:110px}
   }
+  @media (prefers-reduced-motion:reduce){ .slide,.track{transition:none} }
 </style>
 </head>
 <body>
 
-<div class="unofficial" role="note">Unofficial fan site · <b>Not affiliated with Zohran Mamdani, his campaign, or the City of New York</b></div>
+<div class="announce" role="note">
+  <div><strong>Unofficial fan shop</strong> · Not affiliated with Zohran Mamdani, his campaign, or the City of New York</div>
+  <div>100% of donations go directly to the official campaign on ActBlue. <a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate now</a> 🗽</div>
+</div>
 
-<header class="nav">
-  <div class="wrap">
-    <a href="#top" class="logo">Big Apple<span>,</span> Small Donors</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <nav class="links" id="nav-links">
-      <a href="#donate">Donate</a>
-      <a href="#merch">Official merch</a>
-      <a href="#platform">The platform</a>
-      <a href="#share">Share</a>
-      <a class="btn btn-red" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate <span class="arrow">↗</span></a>
+<header>
+  <div class="hdr">
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="#top" class="logo" aria-label="Mamdani Fan Shop, home">
+      <span class="word">MAMDANI</span>
+      <span class="script">Fan Shop</span>
+    </a>
+    <nav class="main" id="main-nav">
+      <a href="#shelf" data-tab="support">Donate</a>
+      <a href="#shelf" data-tab="merch">Official Merch</a>
+      <a href="#platform">The Platform</a>
+      <a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Volunteer</a>
+      <a href="#about">Share</a>
+      <a class="hot" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Give Now</a>
     </nav>
+    <div class="util">
+      <a href="#about">About</a>
+      <a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Sign up for email</a>
+      <button class="icon-btn" id="open-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer" aria-label="Donate on ActBlue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      </a>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" style="border-bottom:2px solid var(--line);padding:72px 0 64px">
-    <div class="wrap">
-      <span class="kicker">Fan-made · For New Yorkers, by fans</span>
-      <h1>A city we can <em>afford</em> to live in.</h1>
-      <p class="lede">A fan page for supporters of New York City's 112th mayor, Zohran Mamdani. We don't sell anything and we never touch your money. Every button here sends you straight to the official page.</p>
-      <div class="ctas">
-        <a class="btn btn-red" href="#donate">Chip in <span class="arrow">↓</span></a>
-        <a class="btn btn-ghost" href="#merch">Find official merch <span class="arrow">↓</span></a>
+  <!-- HERO -->
+  <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+    <div class="slide active" aria-roledescription="slide" aria-label="1 of 2">
+      <div class="bg" aria-hidden="true">
+        <svg viewBox="0 0 1600 650" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfa78d"/><stop offset="1" stop-color="#a48a70"/></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#e8d6bd" stop-opacity=".55"/><stop offset="1" stop-color="#e8d6bd" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1600" height="650" fill="url(#sky)"/>
+          <rect width="1600" height="650" fill="url(#glow)"/>
+          <g fill="#8d7359" opacity=".55">
+            <path d="M0 650V520h60v-40h40v-90h30v90h50v40h50v-140h18l12-60 12 60h18v140h40v-70h60v70h30V420h70v230z"/>
+            <path d="M1600 650V500h-50v-60h-40v60h-40V380h-24l-6-70h-8l-6 70h-24v120h-40v-50h-70v50h-30V430h-60v220z"/>
+          </g>
+          <g fill="#7b634b" opacity=".45">
+            <path d="M120 650V560h70v-30h40v30h60v90z"/><path d="M1300 650V550h60v-40h40v40h70v100z"/>
+          </g>
+          <!-- ribbons -->
+          <path d="M-40 120C140 60 220 260 120 360S60 600 180 700" stroke="#8e1b22" stroke-width="46" fill="none" opacity=".9"/>
+          <path d="M1640 90c-160 40-260 200-160 320s40 260-80 320" stroke="#8e1b22" stroke-width="46" fill="none" opacity=".9"/>
+          <g fill="#d9b978"><circle cx="90" cy="70" r="26"/><circle cx="1530" cy="560" r="30"/><circle cx="1470" cy="80" r="18"/><circle cx="210" cy="590" r="20"/></g>
+          <g fill="#fff" opacity=".7"><circle cx="400" cy="120" r="2"/><circle cx="1180" cy="160" r="2.5"/><circle cx="1260" cy="90" r="1.8"/><circle cx="330" cy="260" r="1.6"/><circle cx="1100" cy="300" r="1.6"/></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="pre">This holiday season</div>
+        <h1>GIVE TO THE MOVEMENT</h1>
+        <div class="sub">Every dollar goes straight to the official campaign on ActBlue</div>
+        <a class="cta" href="#shelf" data-tab="support">Donate Now</a>
       </div>
     </div>
-    <div class="stamp" aria-hidden="true"><div>100% fan&nbsp;made<small>0% money collected</small></div></div>
-  </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Fast &amp; free buses</span><span>Universal childcare</span><span>Freeze the rent</span><span>Small donors, big city</span>
-      <span>Fast &amp; free buses</span><span>Universal childcare</span><span>Freeze the rent</span><span>Small donors, big city</span>
-    </div>
-  </div>
-
-  <section id="donate">
-    <div class="wrap">
-      <div class="eyebrow">Support</div>
-      <h2>Give directly. Skip the middleman.</h2>
-      <p class="sub">Pick an amount and you'll land on the official ActBlue page for <strong>Zohran for NYC 2029</strong>, his campaign committee. You enter your details and pay there. This site never sees any of it.</p>
-
-      <div class="donate-grid">
-        <div class="card">
-          <h3 style="font-family:var(--display);font-size:26px;font-weight:800">Choose an amount</h3>
-          <div class="amounts" role="group" aria-label="Donation amount">
-            <button class="amt" data-amt="10" aria-pressed="false">$10</button>
-            <button class="amt" data-amt="25" aria-pressed="true">$25</button>
-            <button class="amt" data-amt="50" aria-pressed="false">$50</button>
-            <button class="amt" data-amt="100" aria-pressed="false">$100</button>
-            <button class="amt" data-amt="250" aria-pressed="false">$250</button>
-            <button class="amt" data-amt="" aria-pressed="false">Other</button>
-          </div>
-          <a id="donate-go" class="btn btn-red" href="https://secure.actblue.com/donate/web_ms_zm?amount=25" target="_blank" rel="noopener noreferrer">Donate $25 on ActBlue <span class="arrow">↗</span></a>
-          <p class="fine">Opens secure.actblue.com in a new tab. Contribution limits and eligibility rules are set by NYC and New York State law and are shown on the ActBlue page.</p>
-        </div>
-
-        <ol class="checklist">
-          <li><span class="n">1</span><div><h3>Check the address bar</h3><p>Real donations go to <strong>secure.actblue.com</strong>. If a "Mamdani store" asks for your card on its own site, close the tab.</p></div></li>
-          <li><span class="n">2</span><div><h3>Prefer mail?</h3><p>The campaign accepts checks made out to Zohran for NYC 2029, 33 Park Pl, #256, New York, NY 10007.</p></div></li>
-          <li><span class="n">3</span><div><h3>Time counts too</h3><p>Volunteering and showing up help just as much as money. Sign up on the official site.</p>
-            <a class="btn btn-ghost" style="margin-top:12px;padding:10px 18px;font-size:14px" href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">zohranfornyc.com <span class="arrow">↗</span></a></div></li>
-        </ol>
+    <div class="slide" aria-roledescription="slide" aria-label="2 of 2">
+      <div class="bg" aria-hidden="true">
+        <svg viewBox="0 0 1600 650" preserveAspectRatio="xMidYMid slice">
+          <rect width="1600" height="650" fill="#2a3f78"/>
+          <circle cx="800" cy="300" r="420" fill="#34508f" opacity=".6"/>
+          <g transform="translate(1300 330) scale(.7)" opacity=".55">
+            <path d="M0 40h220v250a40 40 0 0 1-40 40H40a40 40 0 0 1-40-40z" fill="#1F3F95" stroke="#0f2463" stroke-width="6"/>
+            <path d="M220 90h28a46 46 0 0 1 0 92h-28" fill="none" stroke="#0f2463" stroke-width="22"/>
+            <text x="110" y="185" text-anchor="middle" font-family="Cinzel, serif" font-size="30" fill="#fff" letter-spacing="4">NYC</text>
+          </g>
+          <g transform="translate(70 360) scale(.75)" opacity=".45">
+            <path d="M0 0h260l-10 30H10z" fill="#c9b07e"/><rect x="20" y="30" width="220" height="16" fill="#b39b6c"/>
+            <g fill="#d9c294"><rect x="30" y="46" width="18" height="170"/><rect x="78" y="46" width="18" height="170"/><rect x="126" y="46" width="18" height="170"/><rect x="174" y="46" width="18" height="170"/><rect x="214" y="46" width="18" height="170"/></g>
+            <rect x="0" y="216" width="260" height="20" fill="#b39b6c"/>
+          </g>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="pre">Official merch</div>
+        <h2>THE MAYOR'S MUG</h2>
+        <div class="sub">Sold by the City of New York's own CityStore</div>
+        <a class="cta" href="https://a856-citystore.nyc.gov/products/mayor-zohran-mamdani-mug" target="_blank" rel="noopener noreferrer">Shop CityStore</a>
       </div>
     </div>
-  </section>
 
-  <section id="merch" style="background:var(--paper-2)">
-    <div class="wrap">
-      <div class="eyebrow">Official merch</div>
-      <h2>Want the gear? Buy it from the source.</h2>
-      <p class="sub">The campaign doesn't sell merch. Official Mayor Mamdani items come from the City of New York's own <strong>CityStore</strong>. These tiles link straight there.</p>
-
-      <div class="merch-grid">
-        <a class="tile" href="https://a856-citystore.nyc.gov/collections/office-of-the-mayor" target="_blank" rel="noopener noreferrer">
-          <div class="art" style="background:#E7DCCB">
-            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><path d="M18 22h66v52a14 14 0 0 1-14 14H32a14 14 0 0 1-14-14z" fill="#0F4C47"/><path d="M84 34h8a12 12 0 0 1 0 24h-8"/><path d="M38 8c0 6-6 6-6 12M54 8c0 6-6 6-6 12M70 8c0 6-6 6-6 12" stroke-linecap="round"/></svg>
-          </div>
-          <div class="body"><h3>Office of the Mayor</h3><p>The CityStore's mayoral collection, including the Mayor Zohran Mamdani mug.</p><span class="go">Shop on CityStore ↗</span></div>
-        </a>
-        <a class="tile" href="https://a856-citystore.nyc.gov/" target="_blank" rel="noopener noreferrer">
-          <div class="art" style="background:#F2C9BF">
-            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><path d="M40 12 22 22 10 44l16 8 6-10v48h56V42l6 10 16-8-12-22-18-10c-2 8-10 12-20 12S42 20 40 12z" fill="#D9412B"/></svg>
-          </div>
-          <div class="body"><h3>All of CityStore</h3><p>Official NYC goods, sold by the city. Every purchase goes to the City of New York.</p><span class="go">Browse CityStore ↗</span></div>
-        </a>
-        <a class="tile" href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">
-          <div class="art" style="background:#CFE0DC">
-            <svg viewBox="0 0 120 100" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round"><rect x="14" y="20" width="92" height="60" rx="10" fill="#F4EFE6"/><path d="M14 34h92" /><circle cx="26" cy="27" r="2.5" fill="#151515"/><circle cx="36" cy="27" r="2.5" fill="#151515"/><path d="M30 50h40M30 62h60" stroke-linecap="round"/></svg>
-          </div>
-          <div class="body"><h3>The campaign</h3><p>Updates, volunteer sign-ups and the official donate page from Zohran for NYC.</p><span class="go">Visit official site ↗</span></div>
-        </a>
-      </div>
-      <p class="note">Heads-up: lots of third-party Mamdani shirts are sold on Etsy, Amazon and in tourist shops. Those sellers keep the money. None of it goes to the campaign.</p>
+    <div class="dots" role="tablist" aria-label="Choose slide">
+      <button class="dot" aria-label="Slide 1" aria-current="true"></button>
+      <button class="dot" aria-label="Slide 2" aria-current="false"></button>
     </div>
   </section>
 
-  <section id="platform">
-    <div class="wrap">
-      <div class="eyebrow">Why fans are fans</div>
-      <h2>The big three.</h2>
-      <p class="sub">The affordability agenda he ran on, in a nutshell. For the details and the latest, go to the official sources.</p>
-      <div class="planks">
-        <div class="plank"><div class="big">$0</div><h3>Fast, free buses</h3><p>Making city buses fare-free and faster, so getting around costs less.</p></div>
-        <div class="plank"><div class="big">0–5</div><h3>Universal childcare</h3><p>Free childcare for young kids, so families aren't priced out of the city.</p></div>
-        <div class="plank"><div class="big">0%</div><h3>Rent freeze</h3><p>Freezing rent on rent-stabilized apartments to keep homes affordable.</p></div>
+  <!-- SHELF -->
+  <section class="shelf" id="shelf">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-support" aria-selected="true" data-tab="support">Support</button>
+      <button class="tab" role="tab" id="tab-merch" aria-selected="false" data-tab="merch">Official Merch</button>
+    </div>
+    <div class="carousel">
+      <button class="arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="track-wrap"><div class="track" id="track"></div></div>
+      <button class="arrow next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- PLATFORM -->
+  <section class="platform" id="platform">
+    <div class="inner">
+      <div class="sec-pre">Why fans are fans</div>
+      <h2 class="sec-title">THE PLATFORM</h2>
+      <div class="cols">
+        <div class="col"><div class="num">I</div><h3>Fast, Free Buses</h3><p>Making city buses fare-free and faster, so getting around New York costs less.</p></div>
+        <div class="col"><div class="num">II</div><h3>Universal Childcare</h3><p>Free childcare for young kids, so families aren't priced out of the city.</p></div>
+        <div class="col"><div class="num">III</div><h3>Freeze the Rent</h3><p>Freezing rent on rent-stabilized apartments to keep homes within reach.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="share" class="share">
-    <div class="wrap">
-      <div class="eyebrow" style="color:#fff;opacity:.85">Spread the word</div>
-      <h2>Send this to one friend.</h2>
-      <p class="sub">The best way to help that costs nothing: point people to the real donate page, not a knockoff store.</p>
-      <div class="row">
-        <button class="btn btn-white" id="copy-link">Copy link to this page</button>
-        <button class="btn btn-outline" id="copy-donate">Copy official donate link</button>
-        <button class="btn btn-outline" id="native-share" hidden>Share…</button>
-      </div>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="sec-pre">About this shop</div>
+    <h2 class="sec-title" style="margin-bottom:10px">MADE BY FANS</h2>
+    <p>This is a fan-made page. We don't sell anything, run a checkout, or touch your money. Every donate button opens the campaign's official ActBlue page, and every merch tile opens the City of New York's CityStore.</p>
+    <p style="font-size:18px;color:#666;margin-top:16px">Prefer to mail a check? Address it to Zohran for NYC 2029, 33 Park Pl, #256, New York, NY 10007.</p>
+    <div class="row">
+      <button class="btn-line" id="copy-page">Copy page link</button>
+      <button class="btn-line" id="copy-donate">Copy donate link</button>
+      <button class="btn-line" id="native-share" hidden>Share…</button>
+      <a class="btn-line btn-solid" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate on ActBlue ↗</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <p class="disclaimer"><strong>Unofficial fan site.</strong> This page is made by supporters and is not paid for, authorized or endorsed by Zohran Mamdani, Zohran for NYC 2029, or the City of New York. We sell nothing and collect no money or personal information. All donate and shop buttons go to official third-party pages: ActBlue for the campaign, CityStore for the city.</p>
-    <div class="foot-links">
-      <a href="#donate">Donate</a><a href="#merch">Merch</a><a href="#platform">Platform</a><a href="#top">Top ↑</a>
+  <div class="foot">
+    <p class="disclaimer"><strong>Unofficial fan shop.</strong> This page is made by supporters and is not paid for, authorized or endorsed by Zohran Mamdani, Zohran for NYC 2029, or the City of New York. We sell nothing and collect no money or personal information. All donate buttons go to the campaign's official ActBlue page. All merch links go to the City of New York's official CityStore.</p>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate on ActBlue</a></li>
+        <li><a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Volunteer</a></li>
+        <li><a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Official campaign site</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Official Merch</h4>
+      <ul>
+        <li><a href="https://a856-citystore.nyc.gov/products/mayor-zohran-mamdani-mug" target="_blank" rel="noopener noreferrer">Mayor Zohran Mamdani Mug</a></li>
+        <li><a href="https://a856-citystore.nyc.gov/collections/office-of-the-mayor" target="_blank" rel="noopener noreferrer">Office of the Mayor collection</a></li>
+        <li><a href="https://a856-citystore.nyc.gov/" target="_blank" rel="noopener noreferrer">NYC CityStore</a></li>
+      </ul>
     </div>
   </div>
+  <div class="copy-line">Fan-made · Unofficial · No money is collected on this site</div>
 </footer>
 
 <aside class="fan-tag" id="fan-tag" role="note">
-  <button aria-label="Hide note" id="fan-tag-close">×</button>
-  <b>Fan shop · Unofficial</b>
+  <button class="x" aria-label="Hide note" id="fan-tag-x">×</button>
+  <b>FAN SHOP · UNOFFICIAL</b>
   Made by fans to help with donations. All money goes directly to the official campaign, never to us.
 </aside>
 
-<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<a class="bubble" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer" aria-label="Donate on ActBlue">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.6A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.8c0 6-7.5 10.6-7.5 10.6z"/></svg>
+  <span class="badge">GIVE</span>
+</a>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <button class="close" id="close-search" aria-label="Close search">×</button>
+  <input id="search-input" type="search" placeholder="Search…" autocomplete="off">
+  <div class="results" id="results"></div>
+  <div class="hint" id="hint">Try "mug", "25" or "volunteer"</div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var BASE = "https://secure.actblue.com/donate/web_ms_zm";
+  var ACT = "https://secure.actblue.com/donate/web_ms_zm";
+  var STORE = "https://a856-citystore.nyc.gov";
 
-  // Amount selector
-  var go = document.getElementById("donate-go");
-  document.querySelectorAll(".amt").forEach(function(b){
-    b.addEventListener("click", function(){
-      document.querySelectorAll(".amt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true");
-      var a = b.dataset.amt;
-      go.href = a ? BASE + "?amount=" + a : BASE;
-      go.innerHTML = (a ? "Donate $" + a : "Choose amount") + ' on ActBlue <span class="arrow">↗</span>';
-    });
-  });
-
-  // Mobile menu
-  var menuBtn = document.querySelector(".menu-btn"), links = document.getElementById("nav-links");
-  menuBtn.addEventListener("click", function(){
-    var open = links.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-    menuBtn.textContent = open ? "Close" : "Menu";
-  });
-  links.querySelectorAll("a").forEach(function(a){
-    a.addEventListener("click", function(){ links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); menuBtn.textContent = "Menu"; });
-  });
-
-  // Toast
-  var toast = document.getElementById("toast"), t;
-  function say(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(t); t = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
-
-  function copy(text, msg){
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function(){ say(msg); }, function(){ fallback(text, msg); });
-    } else { fallback(text, msg); }
+  // --- Product art (original SVG drawings) ---
+  function medal(amount){
+    return '<svg viewBox="0 0 200 250"><circle cx="100" cy="118" r="78" fill="#C9A66B"/><circle cx="100" cy="118" r="66" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'
+      + '<circle cx="100" cy="118" r="58" fill="#B8955A"/>'
+      + '<text x="100" y="' + (amount.length > 4 ? 128 : 134) + '" text-anchor="middle" font-family="Cinzel, serif" font-size="' + (amount.length > 4 ? 26 : 44) + '" fill="#fff">' + amount + '</text>'
+      + '<text x="100" y="78" text-anchor="middle" font-family="Cinzel, serif" font-size="11" letter-spacing="3" fill="#fff">GIVE</text>'
+      + '<text x="100" y="168" text-anchor="middle" font-family="Cinzel, serif" font-size="11" letter-spacing="3" fill="#fff">NYC</text>'
+      + '<path d="M70 190l-14 46 22-10 12 20 10-50zM130 190l14 46-22-10-12 20-10-50z" fill="#C8202F"/></svg>';
   }
-  function fallback(text, msg){
+  var ART = {
+    mug: '<svg viewBox="0 0 200 250"><ellipse cx="96" cy="206" rx="70" ry="8" fill="#000" opacity=".08"/><path d="M36 70h120v118a18 18 0 0 1-18 18H54a18 18 0 0 1-18-18z" fill="#1F3F95"/><ellipse cx="96" cy="70" rx="60" ry="9" fill="#173378"/><path d="M156 96h12a26 26 0 0 1 0 52h-12" fill="none" stroke="#1F3F95" stroke-width="12"/><text x="96" y="142" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="3" fill="#fff">MAYOR</text></svg>',
+    cufflinks: '<svg viewBox="0 0 200 250"><g><circle cx="70" cy="120" r="34" fill="#C9A66B"/><circle cx="70" cy="120" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="64" y="150" width="12" height="30" fill="#a8874e"/><ellipse cx="70" cy="184" rx="18" ry="6" fill="#C9A66B"/></g><g><circle cx="134" cy="110" r="34" fill="#C9A66B"/><circle cx="134" cy="110" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="128" y="140" width="12" height="30" fill="#a8874e"/><ellipse cx="134" cy="174" rx="18" ry="6" fill="#C9A66B"/></g></svg>',
+    hall: '<svg viewBox="0 0 200 250"><path d="M30 92 100 52l70 40z" fill="#C9A66B"/><rect x="36" y="92" width="128" height="10" fill="#b39566"/><g fill="#d8c296"><rect x="44" y="102" width="12" height="80"/><rect x="72" y="102" width="12" height="80"/><rect x="100" y="102" width="12" height="80"/><rect x="128" y="102" width="12" height="80"/><rect x="152" y="102" width="8" height="80"/></g><rect x="30" y="182" width="140" height="12" fill="#b39566"/><rect x="22" y="194" width="156" height="8" fill="#a08356"/></svg>',
+    bag: '<svg viewBox="0 0 200 250"><path d="M48 90h104l-8 116H56z" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><path d="M76 90V72a24 24 0 0 1 48 0v18" fill="none" stroke="#1d1d1d" stroke-width="3"/><text x="100" y="158" text-anchor="middle" font-family="Cinzel, serif" font-size="20" letter-spacing="3" fill="#A6875A">NYC</text></svg>',
+    hand: '<svg viewBox="0 0 200 250"><rect x="40" y="64" width="120" height="140" rx="6" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><path d="M58 98h84M58 122h84M58 146h60" stroke="#C9A66B" stroke-width="6" stroke-linecap="round"/><circle cx="140" cy="176" r="18" fill="#C8202F"/><path d="M132 176l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'
+  };
+
+  var DATA = {
+    support: [
+      {name:"Contribution", price:"$10", via:"via ActBlue", href:ACT + "?amount=10", art:medal("$10"), tags:"donate 10"},
+      {name:"Contribution", price:"$25", via:"via ActBlue", href:ACT + "?amount=25", art:medal("$25"), tags:"donate 25"},
+      {name:"Contribution", price:"$50", via:"via ActBlue", href:ACT + "?amount=50", art:medal("$50"), tags:"donate 50"},
+      {name:"Contribution", price:"$100", via:"via ActBlue", href:ACT + "?amount=100", art:medal("$100"), tags:"donate 100"},
+      {name:"Contribution", price:"$250", via:"via ActBlue", href:ACT + "?amount=250", art:medal("$250"), tags:"donate 250"},
+      {name:"Choose Your Amount", price:"Any amount", via:"via ActBlue", href:ACT, art:medal("ANY"), tags:"donate other custom"},
+      {name:"Volunteer Sign-Up", price:"Free", via:"zohranfornyc.com", href:"https://www.zohranfornyc.com/", art:ART.hand, tags:"volunteer email sign up"}
+    ],
+    merch: [
+      {name:"Mayor Zohran Mamdani Mug", price:"$10.00", via:"NYC CityStore", href:STORE + "/products/mayor-zohran-mamdani-mug", art:ART.mug, tags:"mug cup"},
+      {name:"Mayor's Office Cufflinks", price:"$38.00", via:"NYC CityStore", href:STORE + "/products/mayors-cufflinks-22002", art:ART.cufflinks, tags:"cufflinks gold"},
+      {name:"Office of the Mayor", price:"Collection", via:"NYC CityStore", href:STORE + "/collections/office-of-the-mayor", art:ART.hall, tags:"collection mayor"},
+      {name:"All of CityStore", price:"Browse", via:"NYC CityStore", href:STORE + "/", art:ART.bag, tags:"store shop city"}
+    ]
+  };
+
+  // --- Carousel ---
+  var track = document.getElementById("track"), prev = document.querySelector(".arrow.prev"), next = document.querySelector(".arrow.next");
+  var current = "support", index = 0;
+  function perView(){ var w = window.innerWidth; return w <= 900 ? 2 : w <= 1100 ? 3 : 5; }
+  function render(){
+    track.innerHTML = DATA[current].map(function(p){
+      return '<a class="card" href="' + p.href + '" target="_blank" rel="noopener noreferrer">'
+        + '<div class="img">' + p.art + '</div>'
+        + '<div class="name">' + p.name + '</div>'
+        + '<div class="price">' + p.price + '</div>'
+        + '<span class="via">' + p.via + ' ↗</span></a>';
+    }).join("");
+    index = 0; move();
+  }
+  function move(){
+    var max = Math.max(0, DATA[current].length - perView());
+    index = Math.min(Math.max(index, 0), max);
+    var card = track.querySelector(".card");
+    var step = card ? card.getBoundingClientRect().width + 24 : 0;
+    track.style.transform = "translateX(" + (-index * step) + "px)";
+    prev.disabled = index === 0; next.disabled = index >= max;
+  }
+  prev.addEventListener("click", function(){ index--; move(); });
+  next.addEventListener("click", function(){ index++; move(); });
+  window.addEventListener("resize", move);
+
+  function setTab(name){
+    current = name;
+    document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === name); });
+    render();
+  }
+  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ setTab(t.dataset.tab); }); });
+  document.querySelectorAll("a[data-tab]").forEach(function(a){ a.addEventListener("click", function(){ setTab(a.dataset.tab); }); });
+  render();
+
+  // --- Hero slider ---
+  var slides = document.querySelectorAll(".slide"), dots = document.querySelectorAll(".dot"), s = 0, timer;
+  function show(i){
+    s = (i + slides.length) % slides.length;
+    slides.forEach(function(el, k){ el.classList.toggle("active", k === s); });
+    dots.forEach(function(d, k){ d.setAttribute("aria-current", k === s); });
+  }
+  function auto(){ clearInterval(timer); timer = setInterval(function(){ show(s + 1); }, 6000); }
+  dots.forEach(function(d, k){ d.addEventListener("click", function(){ show(k); auto(); }); });
+  var hero = document.querySelector(".hero");
+  hero.addEventListener("mouseenter", function(){ clearInterval(timer); });
+  hero.addEventListener("mouseleave", auto);
+  auto();
+
+  // --- Mobile menu ---
+  var burger = document.querySelector(".burger"), nav = document.getElementById("main-nav");
+  burger.addEventListener("click", function(){ var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+  nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }); });
+
+  // --- Search ---
+  var search = document.getElementById("search"), input = document.getElementById("search-input"), results = document.getElementById("results"), hint = document.getElementById("hint");
+  var ALL = DATA.support.concat(DATA.merch);
+  function openSearch(){ search.classList.add("open"); input.value = ""; results.innerHTML = ""; hint.style.display = "block"; setTimeout(function(){ input.focus(); }, 30); }
+  function closeSearch(){ search.classList.remove("open"); }
+  document.getElementById("open-search").addEventListener("click", openSearch);
+  document.getElementById("close-search").addEventListener("click", closeSearch);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeSearch();
+    if (e.key === "/" && !search.classList.contains("open") && document.activeElement.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
+  });
+  input.addEventListener("input", function(){
+    var q = input.value.trim().toLowerCase();
+    hint.style.display = q ? "none" : "block";
+    if (!q) { results.innerHTML = ""; return; }
+    var hits = ALL.filter(function(p){ return (p.name + " " + p.price + " " + p.tags + " " + p.via).toLowerCase().indexOf(q) > -1; });
+    results.innerHTML = hits.length ? hits.map(function(p){
+      return '<a href="' + p.href + '" target="_blank" rel="noopener noreferrer">' + p.name + ' — ' + p.price + '<span>' + p.via + ' ↗</span></a>';
+    }).join("") : '<div class="hint" style="display:block">No results.</div>';
+  });
+
+  // --- Copy / share ---
+  var toast = document.getElementById("toast"), tt;
+  function say(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
+  function copy(text, msg){
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ say(msg); }, function(){ fb(text, msg); });
+    else fb(text, msg);
+  }
+  function fb(text, msg){
     var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); say(msg); } catch(e){ say("Copy this: " + text); }
+    try { document.execCommand("copy"); say(msg); } catch(e){ say(text); }
     document.body.removeChild(ta);
   }
-  document.getElementById("copy-link").addEventListener("click", function(){ copy(location.href.split("#")[0], "Page link copied"); });
-  document.getElementById("copy-donate").addEventListener("click", function(){ copy(BASE, "Official donate link copied"); });
-
+  document.getElementById("copy-page").addEventListener("click", function(){ copy(location.href.split("#")[0], "Page link copied"); });
+  document.getElementById("copy-donate").addEventListener("click", function(){ copy(ACT, "Donate link copied"); });
   var ns = document.getElementById("native-share");
-  if (navigator.share) {
-    ns.hidden = false;
-    ns.addEventListener("click", function(){
-      navigator.share({ title: document.title, text: "Support Zohran Mamdani. Donate on the official page:", url: BASE }).catch(function(){});
-    });
-  }
+  if (navigator.share) { ns.hidden = false; ns.addEventListener("click", function(){ navigator.share({ title: document.title, text: "Support Zohran Mamdani on the official donate page:", url: ACT }).catch(function(){}); }); }
 
-  // Fan tag dismiss
-  var tag = document.getElementById("fan-tag");
-  document.getElementById("fan-tag-close").addEventListener("click", function(){ tag.style.display = "none"; });
-
-  // Back to top
-  var top = document.getElementById("to-top");
-  window.addEventListener("scroll", function(){ top.classList.toggle("show", window.scrollY > 700); }, { passive:true });
-  top.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
+  // --- Fan tag ---
+  document.getElementById("fan-tag-x").addEventListener("click", function(){ document.getElementById("fan-tag").style.display = "none"; });
 })();
 </script>
 </body>

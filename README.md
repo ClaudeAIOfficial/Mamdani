@@ -1,7 +1,10 @@
 # Big Apple, Small Donors
 
-An **unofficial** fan page for supporters of NYC Mayor Zohran Mamdani.
+An independent New York-inspired shop. Not affiliated with, authorized or endorsed by any political campaign, candidate, party or government office. Purchases are retail sales, not political contributions or donations.
 
-This site is not paid for, authorized or endorsed by Zohran Mamdani, Zohran for NYC 2029, or the City of New York. It sells nothing and collects no money or personal data. All donate buttons link to the campaign's official ActBlue page, and all shop buttons link to the City of New York's official CityStore.
+Single static file (`index.html`), with a working cart that is saved in the visitor's browser.
 
-Single static file: open `index.html` or host it with GitHub Pages.
+## Editing
+- **Products:** edit the `PRODUCTS` list near the bottom of `index.html` (name, price, category, sizes, image).
+- **Checkout:** set `CONFIG.CHECKOUT_URL` to your payment provider's checkout link (Stripe, Shopify, etc.). Until then, the Checkout button shows "Checkout isn't connected yet".
+- **Contact email:** replace `hello@example.com` in the footer.

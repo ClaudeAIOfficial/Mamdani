@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mamdani Fan Shop — Unofficial</title>
-<meta name="description" content="An unofficial, fan-made shop page for supporters of NYC Mayor Zohran Mamdani. We collect no money; every button goes to official pages.">
+<title>Big Apple, Small Donors — Shop</title>
+<meta name="description" content="Big Apple, Small Donors: an independent New York-inspired shop. Not affiliated with any campaign, candidate or government.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -19,34 +19,34 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:#fff;color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+  body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-  /* Announcement bar */
+  /* Announcement */
   .announce{text-align:center;font-size:13px;color:var(--gold-dk);line-height:1.7;padding:6px 12px 4px;text-transform:uppercase;letter-spacing:.02em}
   .announce strong{color:var(--red);font-weight:700}
-  .announce a{text-decoration:underline;text-underline-offset:2px}
 
   /* Header */
   header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:50}
   .hdr{max-width:1340px;margin:0 auto;padding:14px 28px 20px;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:48px;position:relative}
-  .logo{display:block;position:relative;width:210px;height:68px;color:var(--gold)}
-  .logo .word{font-family:var(--serif);font-size:38px;letter-spacing:.16em;font-weight:500;line-height:1;position:absolute;top:4px;left:0}
-  .logo .script{font-family:var(--script);font-size:38px;position:absolute;left:58px;top:26px;color:#3b3b3b;line-height:1;white-space:nowrap}
+  .logo{display:block;position:relative;width:250px;height:68px;color:var(--gold)}
+  .logo .word{font-family:var(--serif);font-size:36px;letter-spacing:.14em;font-weight:500;line-height:1;position:absolute;top:4px;left:0;white-space:nowrap}
+  .logo .script{font-family:var(--script);font-size:34px;position:absolute;left:46px;top:28px;color:#3b3b3b;line-height:1;white-space:nowrap}
   .util{position:absolute;right:28px;top:10px;display:flex;align-items:center;gap:22px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
   .util a:hover{color:var(--gold)}
   .icon-btn{background:none;border:none;cursor:pointer;display:grid;place-items:center;position:relative;color:var(--ink)}
   .icon-btn svg{width:20px;height:20px}
-  .badge{position:absolute;top:-8px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;width:17px;height:17px;font-size:10px;display:grid;place-items:center;font-weight:700;letter-spacing:0}
-  nav.main{display:flex;gap:34px;justify-content:flex-start;padding-bottom:8px;flex-wrap:wrap}
-  nav.main a{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+  .badge{position:absolute;top:-8px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;min-width:17px;height:17px;font-size:10px;display:grid;place-items:center;font-weight:700;letter-spacing:0;padding:0 4px}
+  nav.main{display:flex;gap:34px;padding-bottom:8px;flex-wrap:wrap}
+  nav.main a{font-size:14px;letter-spacing:.2em;text-transform:uppercase}
   nav.main a:hover{color:var(--gold)}
   nav.main a.hot{color:var(--red)}
   .burger{display:none}
 
-  /* Hero slider */
+  /* Hero */
   .hero{position:relative;height:min(650px,62vw);min-height:440px;overflow:hidden;background:#b39a80}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:grid;place-items:center;text-align:center;color:#fff}
   .slide.active{opacity:1;z-index:1}
@@ -56,91 +56,119 @@
   .slide .pre{font-size:15px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
   .slide h1,.slide h2{font-family:"Times New Roman", var(--body-serif), serif;font-weight:400;font-size:clamp(44px,6.4vw,86px);line-height:1.05;margin:26px 0 30px;letter-spacing:.01em}
   .slide .sub{font-size:15px;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
-  .cta{display:inline-block;margin-top:34px;background:#fff;color:var(--gold-dk);font-weight:700;font-size:15px;text-transform:uppercase;padding:16px 32px;transition:background .2s,color .2s}
+  .cta{display:inline-block;margin-top:34px;background:#fff;color:var(--gold-dk);font-weight:700;font-size:15px;text-transform:uppercase;padding:16px 32px;border:none;cursor:pointer;transition:background .2s,color .2s}
   .cta:hover{background:var(--ink);color:#fff}
   .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3}
   .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #222;background:#fff;cursor:pointer;padding:0}
   .dot[aria-current="true"]{background:#222}
 
-  /* Tabs + carousel */
+  /* Shelf */
   .shelf{max-width:1340px;margin:0 auto;padding:34px 28px 60px}
-  .tabs{display:flex;gap:64px;padding-left:72px;margin-bottom:28px}
+  .tabs{display:flex;gap:56px;padding-left:72px;margin-bottom:28px;flex-wrap:wrap}
   .tab{background:none;border:none;font-family:"Times New Roman", var(--body-serif), serif;font-size:19px;letter-spacing:.02em;text-transform:uppercase;color:#a9a9a9;cursor:pointer;padding:4px 0}
   .tab[aria-selected="true"]{color:var(--ink)}
   .carousel{position:relative;padding:0 72px}
   .track-wrap{overflow:hidden}
   .track{display:flex;gap:24px;transition:transform .5s ease}
-  .card{flex:0 0 calc((100% - 96px)/5);text-align:center;display:block}
-  .card .img{background:var(--grey);aspect-ratio:300/375;display:grid;place-items:center;overflow:hidden}
+  .card{flex:0 0 calc((100% - 96px)/5);text-align:center}
+  .card .img{background:var(--grey);aspect-ratio:300/375;display:grid;place-items:center;overflow:hidden;position:relative}
   .card .img svg{width:72%;height:auto;transition:transform .5s ease}
   .card:hover .img svg{transform:scale(1.05)}
-  .card .img{position:relative}
   .card .ov{position:absolute;inset:0;background:rgba(168,143,108,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;opacity:0;transition:opacity .3s ease}
-  .card:hover .ov,.card:focus-visible .ov{opacity:1}
-  .card .ov .on{font-size:17px;letter-spacing:.02em;font-weight:400}
-  .card .ov .op{font-size:15px}
-  .card .ov .ob{background:#fff;color:var(--gold-dk);border:1px solid #fff;font-weight:700;font-size:14px;text-transform:uppercase;padding:11px 16px;transition:background .2s,color .2s}
-  .card .ov .ob:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  @media (hover:none){.card .ov{display:none}}
+  .card:hover .ov,.card:focus-within .ov{opacity:1}
+  .ov .on{font-size:17px;letter-spacing:.02em}
+  .ov .op{font-size:15px}
+  .ov select{font:400 14px var(--sans);padding:6px 10px;border:1px solid #fff;background:transparent;color:#fff}
+  .ov select option{color:var(--ink)}
+  .add{background:#fff;color:var(--gold-dk);border:1px solid #fff;font-weight:700;font-size:15px;text-transform:uppercase;padding:12px 18px;cursor:pointer;transition:background .2s,color .2s}
+  .add:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .card .name{margin-top:16px;font-size:16px;letter-spacing:.03em;font-weight:300}
   .card .price{margin-top:6px;font-size:14px;color:var(--muted)}
-  .card .via{display:block;margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
-  .arrow{position:absolute;top:calc(50% - 60px);width:58px;height:62px;background:#f7f7f7;border:none;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .card .m-add{display:none;margin:10px auto 0;background:none;border:1px solid var(--ink);padding:8px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer}
+  .arrow{position:absolute;top:calc(50% - 60px);width:58px;height:62px;background:#f7f7f7;border:none;cursor:pointer;display:grid;place-items:center}
   .arrow:hover{background:#ececec}
   .arrow svg{width:22px;height:22px}
   .arrow:disabled{opacity:.35;cursor:default}
   .arrow.prev{left:0}.arrow.next{right:0}
 
-  /* Platform */
-  .platform{background:#f7f4ef;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .platform .inner{max-width:1180px;margin:0 auto;padding:80px 28px;text-align:center}
+  /* Categories */
+  .cats{background:#f7f4ef;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cats .inner{max-width:1180px;margin:0 auto;padding:80px 28px;text-align:center}
   .sec-pre{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
-  .sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,44px);letter-spacing:.08em;margin:14px 0 50px}
-  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-  .col .num{font-family:var(--serif);font-size:44px;color:var(--gold)}
-  .col h3{font-family:var(--body-serif);font-weight:600;font-size:26px;margin:10px 0 8px}
-  .col p{font-size:15px;line-height:1.7;color:#4a4a4a;max-width:300px;margin:0 auto}
+  .sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,44px);letter-spacing:.08em;margin:14px 0 46px}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cat{background:#fff;border:1px solid var(--line);padding:30px 20px 28px;cursor:pointer;transition:border-color .2s, transform .2s}
+  .cat:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .cat svg{width:110px;height:110px}
+  .cat h3{font-family:var(--body-serif);font-weight:600;font-size:26px;margin-top:10px}
+  .cat span{display:block;margin-top:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
 
   /* About */
   .about{max-width:860px;margin:0 auto;padding:80px 28px;text-align:center}
   .about p{font-family:var(--body-serif);font-size:22px;line-height:1.6;color:#333;margin-top:10px}
-  .about .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .btn-line{display:inline-block;border:1px solid var(--ink);padding:14px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;background:#fff;cursor:pointer;transition:background .2s,color .2s}
-  .btn-line:hover{background:var(--ink);color:#fff}
-  .btn-solid{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .btn-solid:hover{background:var(--gold);border-color:var(--gold)}
 
   /* Footer */
   footer{border-top:1px solid var(--line)}
   .foot{max-width:1340px;margin:0 auto;padding:46px 28px 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
   .foot h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
   .foot ul{list-style:none;display:grid;gap:10px;font-size:14px;color:#555}
-  .foot ul a:hover{color:var(--gold)}
+  .foot ul a:hover,.foot ul button:hover{color:var(--gold)}
+  .foot ul button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;text-align:left}
   .disclaimer{font-size:13px;line-height:1.7;color:#555;border-left:3px solid var(--gold);padding-left:16px;max-width:460px}
   .disclaimer strong{color:var(--ink)}
   .copy-line{text-align:center;font-size:12px;color:#999;padding:0 28px 30px}
 
-  /* Fixed: fan tag bottom-left, donate bubble bottom-right */
-  .fan-tag{position:fixed;left:18px;bottom:18px;z-index:60;background:#fff;border:1px solid var(--gold);padding:12px 30px 12px 14px;max-width:280px;font-size:12.5px;line-height:1.45;color:#333;box-shadow:0 6px 24px rgba(0,0,0,.12)}
-  .fan-tag b{display:block;font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--gold-dk);margin-bottom:2px}
-  .fan-tag .x{position:absolute;top:4px;right:8px;background:none;border:none;font-size:18px;cursor:pointer;color:#888}
-  .bubble{position:fixed;right:22px;bottom:22px;z-index:60;width:66px;height:66px;border-radius:50%;background:#fff;border:1px solid #ddd;box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .2s}
+  /* Fixed: note bottom-left, cart bubble bottom-right */
+  .note{position:fixed;left:18px;bottom:18px;z-index:60;background:#fff;border:1px solid var(--gold);padding:12px 30px 12px 14px;max-width:280px;font-size:12.5px;line-height:1.45;color:#333;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .note b{display:block;font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--gold-dk);margin-bottom:2px}
+  .note .x{position:absolute;top:4px;right:8px;background:none;border:none;font-size:18px;cursor:pointer;color:#888}
+  .bubble{position:fixed;right:22px;bottom:22px;z-index:60;width:66px;height:66px;border-radius:50%;background:#fff;border:1px solid #ddd;box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
   .bubble:hover{transform:scale(1.06)}
-  .bubble svg{width:28px;height:28px;color:var(--red)}
-  .bubble .badge{top:-4px;right:-2px;width:auto;min-width:22px;height:22px;border-radius:11px;padding:0 6px;font-size:10px;letter-spacing:.04em}
+  .bubble svg{width:28px;height:28px}
+  .bubble .badge{top:-4px;right:-2px;min-width:22px;height:22px;border-radius:11px;font-size:11px}
+  .bump{animation:bump .4s ease}
+  @keyframes bump{50%{transform:scale(1.18)}}
 
-  /* Search overlay */
+  /* Cart drawer */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:85}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-hd{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .drawer-hd h3{font-family:var(--serif);font-weight:500;letter-spacing:.12em;font-size:18px}
+  .drawer-hd button{background:none;border:none;font-size:28px;cursor:pointer;line-height:1}
+  .lines{flex:1;overflow:auto;padding:8px 24px}
+  .line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+  .line .th{background:var(--grey);aspect-ratio:4/5;display:grid;place-items:center}
+  .line .th svg{width:80%}
+  .line .ln{font-size:15px}
+  .line .lv{font-size:12px;color:var(--muted);margin-top:2px}
+  .qty{display:inline-flex;align-items:center;border:1px solid #ccc;margin-top:8px}
+  .qty button{background:none;border:none;width:28px;height:28px;cursor:pointer;font-size:16px}
+  .qty span{min-width:26px;text-align:center;font-size:14px}
+  .line .lp{text-align:right;font-size:14px}
+  .line .rm{display:block;margin-top:8px;background:none;border:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:underline}
+  .empty{padding:60px 0;text-align:center;color:var(--muted)}
+  .drawer-ft{border-top:1px solid var(--line);padding:20px 24px 24px}
+  .sub-row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+  .ship-note{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .checkout{width:100%;background:var(--ink);color:#fff;border:none;padding:16px;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+  .checkout:hover{background:var(--gold)}
+  .checkout:disabled{opacity:.4;cursor:default}
+  .legal{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+  /* Search */
   .search{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.98);display:none;flex-direction:column;align-items:center;padding:12vh 24px 24px}
   .search.open{display:flex}
   .search input{width:min(680px,100%);border:none;border-bottom:1px solid var(--ink);font:300 30px var(--sans);padding:10px 0;outline:none;background:transparent}
-  .search .results{width:min(680px,100%);margin-top:22px;display:grid;gap:4px}
-  .search .results a{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
-  .search .results a:hover{color:var(--gold)}
+  .search .results{width:min(680px,100%);margin-top:22px;display:grid}
+  .search .results button{display:flex;justify-content:space-between;padding:14px 4px;border:none;border-bottom:1px solid var(--line);font:400 16px var(--sans);background:none;cursor:pointer;text-align:left}
+  .search .results button:hover{color:var(--gold)}
   .search .results span{color:var(--muted);font-size:14px}
   .search .close{position:absolute;top:24px;right:30px;background:none;border:none;font-size:32px;cursor:pointer}
   .search .hint{margin-top:18px;color:var(--muted);font-size:14px}
 
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s;z-index:90;visibility:hidden}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s;z-index:95;visibility:hidden}
   .toast.show{transform:translate(-50%,0);visibility:visible}
 
   @media (max-width:1100px){ .card{flex-basis:calc((100% - 48px)/3)} }
@@ -152,22 +180,23 @@
     .burger svg{width:24px;height:24px}
     nav.main{display:none;flex-direction:column;gap:18px;padding:18px 0 6px;align-items:center}
     nav.main.open{display:flex}
-    .tabs{padding-left:0;justify-content:center;gap:32px}
+    .tabs{padding-left:0;justify-content:center;gap:24px}
     .carousel{padding:0 44px}
     .arrow{width:40px}
     .card{flex-basis:calc((100% - 24px)/2)}
-    .cols,.foot{grid-template-columns:1fr}
-    .fan-tag{max-width:220px;font-size:11.5px}
+    .cat-grid,.foot{grid-template-columns:1fr}
+    .note{max-width:220px;font-size:11.5px}
     footer{padding-bottom:110px}
   }
-  @media (prefers-reduced-motion:reduce){ .slide,.track{transition:none} }
+  @media (hover:none){ .card .ov{display:none} .card .m-add{display:block} }
+  @media (prefers-reduced-motion:reduce){ .slide,.track,.drawer{transition:none} }
 </style>
 </head>
 <body>
 
 <div class="announce" role="note">
-  <div><strong>Unofficial fan shop</strong> · Not affiliated with Zohran Mamdani, his campaign, or the City of New York</div>
-  <div>100% of donations go directly to the official campaign on ActBlue. <a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate now</a> 🗽</div>
+  <div><strong>The holiday collection is here</strong> · Shop now</div>
+  <div>Independent shop · Not affiliated with any campaign, candidate or government</div>
 </div>
 
 <header>
@@ -175,33 +204,32 @@
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a href="#top" class="logo" aria-label="Mamdani Fan Shop, home">
-      <span class="word">MAMDANI</span>
-      <span class="script">Fan Shop</span>
+    <a href="#top" class="logo" aria-label="Big Apple, Small Donors, home">
+      <span class="word">BIG APPLE</span>
+      <span class="script">Small Donors</span>
     </a>
     <nav class="main" id="main-nav">
-      <a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate</a>
-      <a href="#shelf">Official Merch</a>
-      <a href="#platform">The Platform</a>
-      <a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Volunteer</a>
-      <a href="#about">Share</a>
-      <a class="hot" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Give Now</a>
+      <a href="#shelf" data-cat="all">Shop All</a>
+      <a href="#shelf" data-cat="hats">Hats</a>
+      <a href="#shelf" data-cat="apparel">Apparel</a>
+      <a href="#shelf" data-cat="drinkware">Drinkware</a>
+      <a href="#shelf" data-cat="accessories">Accessories</a>
+      <a class="hot" href="#shelf" data-cat="new">New</a>
     </nav>
     <div class="util">
       <a href="#about">About</a>
-      <a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Sign up for email</a>
       <button class="icon-btn" id="open-search" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
       </button>
-      <a class="icon-btn" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer" aria-label="Donate on ActBlue">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-      </a>
+      <button class="icon-btn open-cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge cart-count">0</span>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero" aria-roledescription="carousel" aria-label="Featured">
     <div class="slide active" aria-roledescription="slide" aria-label="1 of 2">
       <div class="bg" aria-hidden="true">
@@ -210,30 +238,23 @@
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfa78d"/><stop offset="1" stop-color="#a48a70"/></linearGradient>
             <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#e8d6bd" stop-opacity=".55"/><stop offset="1" stop-color="#e8d6bd" stop-opacity="0"/></radialGradient>
           </defs>
-          <rect width="1600" height="650" fill="url(#sky)"/>
-          <rect width="1600" height="650" fill="url(#glow)"/>
+          <rect width="1600" height="650" fill="url(#sky)"/><rect width="1600" height="650" fill="url(#glow)"/>
           <g fill="#8d7359" opacity=".55">
             <path d="M0 650V520h60v-40h40v-90h30v90h50v40h50v-140h18l12-60 12 60h18v140h40v-70h60v70h30V420h70v230z"/>
             <path d="M1600 650V500h-50v-60h-40v60h-40V380h-24l-6-70h-8l-6 70h-24v120h-40v-50h-70v50h-30V430h-60v220z"/>
           </g>
-          <g fill="#7b634b" opacity=".45">
-            <path d="M120 650V560h70v-30h40v30h60v90z"/><path d="M1300 650V550h60v-40h40v40h70v100z"/>
-          </g>
-          <!-- ribbons -->
           <path d="M-40 120C140 60 220 260 120 360S60 600 180 700" stroke="#8e1b22" stroke-width="46" fill="none" opacity=".9"/>
           <path d="M1640 90c-160 40-260 200-160 320s40 260-80 320" stroke="#8e1b22" stroke-width="46" fill="none" opacity=".9"/>
           <g fill="#d9b978"><circle cx="90" cy="70" r="26"/><circle cx="1530" cy="560" r="30"/><circle cx="1470" cy="80" r="18"/><circle cx="210" cy="590" r="20"/></g>
-          <g fill="#fff" opacity=".7"><circle cx="400" cy="120" r="2"/><circle cx="1180" cy="160" r="2.5"/><circle cx="1260" cy="90" r="1.8"/><circle cx="330" cy="260" r="1.6"/><circle cx="1100" cy="300" r="1.6"/></g>
         </svg>
       </div>
       <div class="copy">
         <div class="pre">This holiday season</div>
-        <h1>GIVE TO THE MOVEMENT</h1>
-        <div class="sub">Every dollar goes straight to the official campaign on ActBlue</div>
-        <a class="cta" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate Now</a>
+        <h1>THE HOLIDAY COLLECTION</h1>
+        <div class="sub">Gifts for every New Yorker on your list</div>
+        <a class="cta" href="#shelf" data-cat="all">Shop Now</a>
       </div>
     </div>
-
     <div class="slide" aria-roledescription="slide" aria-label="2 of 2">
       <div class="bg" aria-hidden="true">
         <svg viewBox="0 0 1600 650" preserveAspectRatio="xMidYMid slice">
@@ -242,34 +263,24 @@
           <g transform="translate(1300 330) scale(.7)" opacity=".55">
             <path d="M0 40h220v250a40 40 0 0 1-40 40H40a40 40 0 0 1-40-40z" fill="#1F3F95" stroke="#0f2463" stroke-width="6"/>
             <path d="M220 90h28a46 46 0 0 1 0 92h-28" fill="none" stroke="#0f2463" stroke-width="22"/>
-            <text x="110" y="185" text-anchor="middle" font-family="Cinzel, serif" font-size="30" fill="#fff" letter-spacing="4">NYC</text>
-          </g>
-          <g transform="translate(70 360) scale(.75)" opacity=".45">
-            <path d="M0 0h260l-10 30H10z" fill="#c9b07e"/><rect x="20" y="30" width="220" height="16" fill="#b39b6c"/>
-            <g fill="#d9c294"><rect x="30" y="46" width="18" height="170"/><rect x="78" y="46" width="18" height="170"/><rect x="126" y="46" width="18" height="170"/><rect x="174" y="46" width="18" height="170"/><rect x="214" y="46" width="18" height="170"/></g>
-            <rect x="0" y="216" width="260" height="20" fill="#b39b6c"/>
           </g>
         </svg>
       </div>
       <div class="copy">
-        <div class="pre">Official merch</div>
-        <h2>THE MAYOR'S MUG</h2>
-        <div class="sub">Sold by the City of New York's own CityStore</div>
-        <a class="cta" href="https://a856-citystore.nyc.gov/products/mayor-zohran-mamdani-mug" target="_blank" rel="noopener noreferrer">Shop CityStore</a>
+        <div class="pre">New arrivals</div>
+        <h2>DRINKWARE</h2>
+        <div class="sub">Your morning coffee, Big Apple style</div>
+        <a class="cta" href="#shelf" data-cat="drinkware">Shop Drinkware</a>
       </div>
     </div>
-
     <div class="dots" role="tablist" aria-label="Choose slide">
       <button class="dot" aria-label="Slide 1" aria-current="true"></button>
       <button class="dot" aria-label="Slide 2" aria-current="false"></button>
     </div>
   </section>
 
-  <!-- SHELF -->
   <section class="shelf" id="shelf">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-merch" aria-selected="true" data-tab="merch">Official Merch</button>
-    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
     <div class="carousel">
       <button class="arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="track-wrap"><div class="track" id="track"></div></div>
@@ -277,137 +288,248 @@
     </div>
   </section>
 
-  <!-- PLATFORM -->
-  <section class="platform" id="platform">
+  <section class="cats">
     <div class="inner">
-      <div class="sec-pre">Why fans are fans</div>
-      <h2 class="sec-title">THE PLATFORM</h2>
-      <div class="cols">
-        <div class="col"><div class="num">I</div><h3>Fast, Free Buses</h3><p>Making city buses fare-free and faster, so getting around New York costs less.</p></div>
-        <div class="col"><div class="num">II</div><h3>Universal Childcare</h3><p>Free childcare for young kids, so families aren't priced out of the city.</p></div>
-        <div class="col"><div class="num">III</div><h3>Freeze the Rent</h3><p>Freezing rent on rent-stabilized apartments to keep homes within reach.</p></div>
-      </div>
+      <div class="sec-pre">Browse</div>
+      <h2 class="sec-title">SHOP BY CATEGORY</h2>
+      <div class="cat-grid" id="cat-grid"></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section class="about" id="about">
-    <div class="sec-pre">About this shop</div>
-    <h2 class="sec-title" style="margin-bottom:10px">MADE BY FANS</h2>
-    <p>This is a fan-made page. We don't sell anything, run a checkout, or touch your money. Every donate button opens the campaign's official ActBlue page, and every merch tile opens the City of New York's CityStore.</p>
-    <p style="font-size:18px;color:#666;margin-top:16px">Prefer to mail a check? Address it to Zohran for NYC 2029, 33 Park Pl, #256, New York, NY 10007.</p>
-    <div class="row">
-      <button class="btn-line" id="copy-page">Copy page link</button>
-      <button class="btn-line" id="copy-donate">Copy donate link</button>
-      <button class="btn-line" id="native-share" hidden>Share…</button>
-      <a class="btn-line btn-solid" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate on ActBlue ↗</a>
-    </div>
+    <div class="sec-pre">About</div>
+    <h2 class="sec-title" style="margin-bottom:10px">BIG APPLE, SMALL DONORS</h2>
+    <p>An independent shop of New York-inspired goods. <!-- EDIT: write your own story here --></p>
+    <p style="font-size:18px;color:#666;margin-top:16px">We're not affiliated with any political campaign, candidate, party or government office. Purchases are not political contributions or donations.</p>
   </section>
 </main>
 
 <footer>
   <div class="foot">
-    <p class="disclaimer"><strong>Unofficial fan shop.</strong> This page is made by supporters and is not paid for, authorized or endorsed by Zohran Mamdani, Zohran for NYC 2029, or the City of New York. We sell nothing and collect no money or personal information. All donate buttons go to the campaign's official ActBlue page. All merch links go to the City of New York's official CityStore.</p>
+    <p class="disclaimer"><strong>Independent shop.</strong> Big Apple, Small Donors is an independent store. It is not affiliated with, authorized or endorsed by any political campaign, candidate, party or government office. Purchases are retail sales, not political contributions or donations.</p>
     <div>
-      <h4>Support</h4>
+      <h4>Shop</h4>
       <ul>
-        <li><a href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer">Donate on ActBlue</a></li>
-        <li><a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Volunteer</a></li>
-        <li><a href="https://www.zohranfornyc.com/" target="_blank" rel="noopener noreferrer">Official campaign site</a></li>
+        <li><button data-cat="hats">Hats</button></li>
+        <li><button data-cat="apparel">Apparel</button></li>
+        <li><button data-cat="drinkware">Drinkware</button></li>
+        <li><button data-cat="accessories">Accessories</button></li>
       </ul>
     </div>
     <div>
-      <h4>Official Merch</h4>
+      <h4>Help</h4>
       <ul>
-        <li><a href="https://a856-citystore.nyc.gov/products/mayor-zohran-mamdani-mug" target="_blank" rel="noopener noreferrer">Mayor Zohran Mamdani Mug</a></li>
-        <li><a href="https://a856-citystore.nyc.gov/collections/office-of-the-mayor" target="_blank" rel="noopener noreferrer">Office of the Mayor collection</a></li>
-        <li><a href="https://a856-citystore.nyc.gov/" target="_blank" rel="noopener noreferrer">NYC CityStore</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="mailto:hello@example.com">Contact us</a></li> <!-- EDIT: your email -->
+        <li><button class="open-cart">Your cart</button></li>
       </ul>
     </div>
   </div>
-  <div class="copy-line">Fan-made · Unofficial · No money is collected on this site</div>
+  <div class="copy-line">© <span id="yr"></span> Big Apple, Small Donors · Independent shop</div>
 </footer>
 
-<aside class="fan-tag" id="fan-tag" role="note">
-  <button class="x" aria-label="Hide note" id="fan-tag-x">×</button>
-  <b>FAN SHOP · UNOFFICIAL</b>
-  Made by fans to help with donations. All money goes directly to the official campaign, never to us.
+<aside class="note" id="note" role="note">
+  <button class="x" aria-label="Hide note" id="note-x">×</button>
+  <b>INDEPENDENT SHOP</b>
+  Not affiliated with any campaign or candidate. Purchases are not political contributions.
 </aside>
 
-<a class="bubble" href="https://secure.actblue.com/donate/web_ms_zm" target="_blank" rel="noopener noreferrer" aria-label="Donate on ActBlue">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.6A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.8c0 6-7.5 10.6-7.5 10.6z"/></svg>
-  <span class="badge">GIVE</span>
-</a>
+<button class="bubble open-cart" aria-label="Open cart">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1d" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  <span class="badge cart-count">0</span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Cart">
+  <div class="drawer-hd"><h3>YOUR CART</h3><button id="close-cart" aria-label="Close cart">×</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="drawer-ft">
+    <div class="sub-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+    <div class="ship-note">Shipping and taxes calculated at checkout.</div>
+    <button class="checkout" id="checkout">Checkout</button>
+    <p class="legal">Retail purchase from an independent shop. Not a political contribution or donation.</p>
+  </div>
+</aside>
 
 <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
   <button class="close" id="close-search" aria-label="Close search">×</button>
-  <input id="search-input" type="search" placeholder="Search…" autocomplete="off">
+  <input id="search-input" type="search" placeholder="Search products…" autocomplete="off">
   <div class="results" id="results"></div>
-  <div class="hint" id="hint">Try "mug" or "cufflinks"</div>
+  <div class="hint" id="hint">Try "hat", "mug" or "tee"</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* =====================================================================
+   EDIT HERE: store settings and products
+   ---------------------------------------------------------------------
+   CHECKOUT_URL: paste your payment provider's checkout link once you
+   have one (Stripe, Shopify, etc.). Until then, Checkout shows a notice.
+   Each product: id, name, price (number), cat, sizes (optional), art.
+   Replace the sample products below with your own.
+   ===================================================================== */
+var CONFIG = { currency: "USD", CHECKOUT_URL: "" };
+
+var ART = {
+  hat: '<svg viewBox="0 0 200 250"><ellipse cx="100" cy="196" rx="74" ry="8" fill="#000" opacity=".07"/><path d="M36 150c0-52 28-84 64-84s64 32 64 84z" fill="#1F3F95"/><circle cx="100" cy="64" r="6" fill="#1F3F95"/><path d="M28 150h144c8 0 10 18-4 24-22 10-114 10-136 0-14-6-12-24-4-24z" fill="#173378"/><text x="100" y="128" text-anchor="middle" font-family="Cinzel, serif" font-size="16" letter-spacing="2" fill="#fff">BIG APPLE</text></svg>',
+  hatRed: '<svg viewBox="0 0 200 250"><ellipse cx="100" cy="196" rx="74" ry="8" fill="#000" opacity=".07"/><path d="M36 150c0-52 28-84 64-84s64 32 64 84z" fill="#C8202F"/><circle cx="100" cy="64" r="6" fill="#C8202F"/><path d="M28 150h144c8 0 10 18-4 24-22 10-114 10-136 0-14-6-12-24-4-24z" fill="#a01825"/><text x="100" y="128" text-anchor="middle" font-family="Cinzel, serif" font-size="20" letter-spacing="2" fill="#fff">NYC</text></svg>',
+  tee: '<svg viewBox="0 0 200 250"><path d="M70 50 40 62 18 102l28 14 10-18v110h88V98l10 18 28-14-22-40-30-12c-4 14-16 20-30 20S74 64 70 50z" fill="#fff" stroke="#1d1d1d" stroke-width="3" stroke-linejoin="round"/><text x="100" y="140" text-anchor="middle" font-family="Cinzel, serif" font-size="15" letter-spacing="2" fill="#A6875A">BIG APPLE</text></svg>',
+  hoodie: '<svg viewBox="0 0 200 250"><path d="M74 46c4-14 48-14 52 0l28 10 24 52-26 12-8-14v108H56V106l-8 14-26-12 24-52z" fill="#3a3a3a"/><path d="M80 46c0 18 40 18 40 0" fill="none" stroke="#222" stroke-width="4"/><rect x="74" y="160" width="52" height="26" rx="4" fill="#333"/><text x="100" y="128" text-anchor="middle" font-family="Cinzel, serif" font-size="14" letter-spacing="2" fill="#d9c294">NEW YORK</text></svg>',
+  mug: '<svg viewBox="0 0 200 250"><ellipse cx="96" cy="206" rx="70" ry="8" fill="#000" opacity=".08"/><path d="M36 70h120v118a18 18 0 0 1-18 18H54a18 18 0 0 1-18-18z" fill="#1F3F95"/><ellipse cx="96" cy="70" rx="60" ry="9" fill="#173378"/><path d="M156 96h12a26 26 0 0 1 0 52h-12" fill="none" stroke="#1F3F95" stroke-width="12"/><text x="96" y="142" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="3" fill="#fff">NYC</text></svg>',
+  glasses: '<svg viewBox="0 0 200 250"><g fill="none" stroke="#9a9a9a" stroke-width="3"><path d="M30 70h60l-30 44zM60 114v70M42 186h36"/><path d="M110 60h60l-30 44zM140 104v80M122 186h36"/></g><path d="M30 70h60M110 60h60" stroke="#C9A66B" stroke-width="4"/></svg>',
+  tote: '<svg viewBox="0 0 200 250"><path d="M48 90h104l-8 116H56z" fill="#efe6d6" stroke="#1d1d1d" stroke-width="3"/><path d="M76 90V72a24 24 0 0 1 48 0v18" fill="none" stroke="#1d1d1d" stroke-width="3"/><text x="100" y="158" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="3" fill="#A6875A">BIG APPLE</text></svg>',
+  ornament: '<svg viewBox="0 0 200 250"><path d="M100 30v24" stroke="#A6875A" stroke-width="3"/><rect x="88" y="54" width="24" height="16" rx="3" fill="#A6875A"/><circle cx="100" cy="138" r="66" fill="#C8202F"/><path d="M40 120c40 14 80 14 120 0M40 156c40 14 80 14 120 0" stroke="#d9b978" stroke-width="5" fill="none"/><text x="100" y="146" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="2" fill="#fff">NYC</text></svg>'
+};
+
+var PRODUCTS = [
+  {id:"hat-navy",   name:"Big Apple Dad Hat",     price:30, cat:"hats",        isNew:true, art:ART.hat},
+  {id:"hat-red",    name:"NYC Embroidered Cap",   price:28, cat:"hats",                    art:ART.hatRed},
+  {id:"tee",        name:"Big Apple Logo Tee",    price:35, cat:"apparel",     isNew:true, sizes:["S","M","L","XL","XXL"], art:ART.tee},
+  {id:"hoodie",     name:"New York Hoodie",       price:65, cat:"apparel",                 sizes:["S","M","L","XL","XXL"], art:ART.hoodie},
+  {id:"mug",        name:"NYC Coffee Mug",        price:18, cat:"drinkware",   isNew:true, art:ART.mug},
+  {id:"glasses",    name:"Gold Rim Glasses, Set of 2", price:42, cat:"drinkware",          art:ART.glasses},
+  {id:"tote",       name:"Big Apple Tote",        price:25, cat:"accessories",             art:ART.tote},
+  {id:"ornament",   name:"NYC Holiday Ornament",  price:16, cat:"accessories", isNew:true, art:ART.ornament}
+];
+
+var CATS = [
+  {key:"all", label:"Trending Now"},
+  {key:"hats", label:"Hats", art:ART.hat},
+  {key:"apparel", label:"Apparel", art:ART.tee},
+  {key:"drinkware", label:"Drinkware", art:ART.mug},
+  {key:"accessories", label:"Accessories"},
+  {key:"new", label:"New", hidden:true}
+];
+/* ===================================================================== */
+
 (function(){
-  var ACT = "https://secure.actblue.com/donate/web_ms_zm";
-  var STORE = "https://a856-citystore.nyc.gov";
+  var fmt = new Intl.NumberFormat("en-US", { style:"currency", currency: CONFIG.currency });
+  var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id] = p; });
+  document.getElementById("yr").textContent = new Date().getFullYear();
 
-  // --- Product art (original SVG drawings) ---
-  var ART = {
-    mug: '<svg viewBox="0 0 200 250"><ellipse cx="96" cy="206" rx="70" ry="8" fill="#000" opacity=".08"/><path d="M36 70h120v118a18 18 0 0 1-18 18H54a18 18 0 0 1-18-18z" fill="#1F3F95"/><ellipse cx="96" cy="70" rx="60" ry="9" fill="#173378"/><path d="M156 96h12a26 26 0 0 1 0 52h-12" fill="none" stroke="#1F3F95" stroke-width="12"/><text x="96" y="142" text-anchor="middle" font-family="Cinzel, serif" font-size="18" letter-spacing="3" fill="#fff">MAYOR</text></svg>',
-    cufflinks: '<svg viewBox="0 0 200 250"><g><circle cx="70" cy="120" r="34" fill="#C9A66B"/><circle cx="70" cy="120" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="64" y="150" width="12" height="30" fill="#a8874e"/><ellipse cx="70" cy="184" rx="18" ry="6" fill="#C9A66B"/></g><g><circle cx="134" cy="110" r="34" fill="#C9A66B"/><circle cx="134" cy="110" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><rect x="128" y="140" width="12" height="30" fill="#a8874e"/><ellipse cx="134" cy="174" rx="18" ry="6" fill="#C9A66B"/></g></svg>',
-    hall: '<svg viewBox="0 0 200 250"><path d="M30 92 100 52l70 40z" fill="#C9A66B"/><rect x="36" y="92" width="128" height="10" fill="#b39566"/><g fill="#d8c296"><rect x="44" y="102" width="12" height="80"/><rect x="72" y="102" width="12" height="80"/><rect x="100" y="102" width="12" height="80"/><rect x="128" y="102" width="12" height="80"/><rect x="152" y="102" width="8" height="80"/></g><rect x="30" y="182" width="140" height="12" fill="#b39566"/><rect x="22" y="194" width="156" height="8" fill="#a08356"/></svg>',
-    bag: '<svg viewBox="0 0 200 250"><path d="M48 90h104l-8 116H56z" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><path d="M76 90V72a24 24 0 0 1 48 0v18" fill="none" stroke="#1d1d1d" stroke-width="3"/><text x="100" y="158" text-anchor="middle" font-family="Cinzel, serif" font-size="20" letter-spacing="3" fill="#A6875A">NYC</text></svg>',
-    hand: '<svg viewBox="0 0 200 250"><rect x="40" y="64" width="120" height="140" rx="6" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><path d="M58 98h84M58 122h84M58 146h60" stroke="#C9A66B" stroke-width="6" stroke-linecap="round"/><circle cx="140" cy="176" r="18" fill="#C8202F"/><path d="M132 176l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'
-  };
+  // ---------- Toast ----------
+  var toast = document.getElementById("toast"), tt;
+  function say(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
 
-  var DATA = {
-    merch: [
-      {name:"Mayor Zohran Mamdani Mug", price:"$10.00", via:"NYC CityStore", cta:"Shop on CityStore", href:STORE + "/products/mayor-zohran-mamdani-mug", art:ART.mug, tags:"mug cup"},
-      {name:"Mayor's Office Cufflinks", price:"$38.00", via:"NYC CityStore", cta:"Shop on CityStore", href:STORE + "/products/mayors-cufflinks-22002", art:ART.cufflinks, tags:"cufflinks gold"},
-      {name:"Office of the Mayor", price:"Collection", via:"NYC CityStore", cta:"View Collection", href:STORE + "/collections/office-of-the-mayor", art:ART.hall, tags:"collection mayor"},
-      {name:"All of CityStore", price:"Browse", via:"NYC CityStore", cta:"Browse CityStore", href:STORE + "/", art:ART.bag, tags:"store shop city"}
-    ]
-  };
+  // ---------- Cart state (saved in the browser when possible) ----------
+  var cart = [];
+  try { cart = JSON.parse(localStorage.getItem("basd-cart") || "[]").filter(function(l){ return byId[l.id]; }); } catch(e){ cart = []; }
+  function save(){ try { localStorage.setItem("basd-cart", JSON.stringify(cart)); } catch(e){} }
+  function count(){ return cart.reduce(function(n,l){ return n + l.qty; }, 0); }
+  function subtotal(){ return cart.reduce(function(n,l){ return n + l.qty * byId[l.id].price; }, 0); }
 
-  // --- Carousel ---
-  var track = document.getElementById("track"), prev = document.querySelector(".arrow.prev"), next = document.querySelector(".arrow.next");
-  var current = "merch", index = 0;
+  function add(id, size){
+    var p = byId[id]; if (!p) return;
+    if (p.sizes && !size) size = p.sizes[1] || p.sizes[0];
+    var line = cart.filter(function(l){ return l.id === id && l.size === (size || null); })[0];
+    if (line) line.qty++; else cart.push({ id:id, size:size || null, qty:1 });
+    save(); renderCart();
+    document.querySelectorAll(".cart-count").forEach(function(b){ b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); });
+    say("Added to cart");
+  }
+
+  var linesEl = document.getElementById("lines"), subEl = document.getElementById("subtotal"), checkoutBtn = document.getElementById("checkout");
+  function renderCart(){
+    document.querySelectorAll(".cart-count").forEach(function(b){ b.textContent = count(); });
+    subEl.textContent = fmt.format(subtotal());
+    checkoutBtn.disabled = cart.length === 0;
+    if (!cart.length) { linesEl.innerHTML = '<div class="empty">Your cart is empty.</div>'; return; }
+    linesEl.innerHTML = cart.map(function(l, i){
+      var p = byId[l.id];
+      return '<div class="line"><div class="th">' + p.art + '</div><div><div class="ln">' + p.name + '</div>'
+        + (l.size ? '<div class="lv">Size: ' + l.size + '</div>' : '')
+        + '<div class="qty"><button data-dec="' + i + '" aria-label="Decrease quantity">−</button><span>' + l.qty + '</span><button data-inc="' + i + '" aria-label="Increase quantity">+</button></div></div>'
+        + '<div class="lp">' + fmt.format(p.price * l.qty) + '<button class="rm" data-rm="' + i + '">Remove</button></div></div>';
+    }).join("");
+  }
+  linesEl.addEventListener("click", function(e){
+    var t = e.target, i;
+    if ((i = t.getAttribute("data-inc")) !== null) cart[i].qty++;
+    else if ((i = t.getAttribute("data-dec")) !== null) { cart[i].qty--; if (cart[i].qty < 1) cart.splice(i, 1); }
+    else if ((i = t.getAttribute("data-rm")) !== null) cart.splice(i, 1);
+    else return;
+    save(); renderCart();
+  });
+
+  var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  function openCart(){ drawer.classList.add("open"); scrim.classList.add("open"); document.body.classList.add("locked"); }
+  function closeCart(){ drawer.classList.remove("open"); scrim.classList.remove("open"); document.body.classList.remove("locked"); }
+  document.querySelectorAll(".open-cart").forEach(function(b){ b.addEventListener("click", openCart); });
+  document.getElementById("close-cart").addEventListener("click", closeCart);
+  scrim.addEventListener("click", closeCart);
+
+  checkoutBtn.addEventListener("click", function(){
+    if (!cart.length) return;
+    if (CONFIG.CHECKOUT_URL) { window.location.href = CONFIG.CHECKOUT_URL; return; }
+    say("Checkout isn't connected yet");
+  });
+
+  // ---------- Shelf (tabs + carousel) ----------
+  var tabsEl = document.getElementById("tabs"), track = document.getElementById("track");
+  var prev = document.querySelector(".arrow.prev"), next = document.querySelector(".arrow.next");
+  var current = "all", index = 0;
+  tabsEl.innerHTML = CATS.filter(function(c){ return !c.hidden; }).map(function(c){
+    return '<button class="tab" role="tab" data-tab="' + c.key + '" aria-selected="' + (c.key === current) + '">' + c.label + '</button>';
+  }).join("");
+
+  function list(){
+    if (current === "all") return PRODUCTS;
+    if (current === "new") return PRODUCTS.filter(function(p){ return p.isNew; });
+    return PRODUCTS.filter(function(p){ return p.cat === current; });
+  }
   function perView(){ var w = window.innerWidth; return w <= 900 ? 2 : w <= 1100 ? 3 : 5; }
   function render(){
-    track.innerHTML = DATA[current].map(function(p){
-      return '<a class="card" href="' + p.href + '" target="_blank" rel="noopener noreferrer">'
-        + '<div class="img">' + p.art
-        + '<div class="ov"><div class="on">' + p.name + '</div><div class="op">' + p.price + '</div><span class="ob">' + p.cta + ' ↗</span></div></div>'
-        + '<div class="name">' + p.name + '</div>'
-        + '<div class="price">' + p.price + '</div>'
-        + '<span class="via">' + p.via + ' ↗</span></a>';
+    track.innerHTML = list().map(function(p){
+      var sizes = p.sizes ? '<select aria-label="Size for ' + p.name + '" data-size-for="' + p.id + '">' + p.sizes.map(function(s, k){ return '<option' + (k === 1 ? ' selected' : '') + '>' + s + '</option>'; }).join("") + '</select>' : '';
+      return '<div class="card"><div class="img">' + p.art
+        + '<div class="ov"><div class="on">' + p.name + '</div><div class="op">' + fmt.format(p.price) + '</div>' + sizes
+        + '<button class="add" data-add="' + p.id + '">Add to Cart</button></div></div>'
+        + '<div class="name">' + p.name + '</div><div class="price">' + fmt.format(p.price) + '</div>'
+        + '<button class="m-add" data-add="' + p.id + '">Add to Cart</button></div>';
     }).join("");
     index = 0; move();
   }
   function move(){
-    var max = Math.max(0, DATA[current].length - perView());
+    var max = Math.max(0, list().length - perView());
     index = Math.min(Math.max(index, 0), max);
     var card = track.querySelector(".card");
     var step = card ? card.getBoundingClientRect().width + 24 : 0;
     track.style.transform = "translateX(" + (-index * step) + "px)";
     prev.disabled = index === 0; next.disabled = index >= max;
   }
+  track.addEventListener("click", function(e){
+    var id = e.target.getAttribute("data-add"); if (!id) return;
+    var sel = e.target.parentNode.querySelector('select[data-size-for="' + id + '"]');
+    add(id, sel ? sel.value : null);
+  });
   prev.addEventListener("click", function(){ index--; move(); });
   next.addEventListener("click", function(){ index++; move(); });
   window.addEventListener("resize", move);
 
-  function setTab(name){
-    current = name;
-    document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === name); });
+  function setTab(key){
+    current = key;
+    tabsEl.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === key); });
     render();
   }
-  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ setTab(t.dataset.tab); }); });
-  document.querySelectorAll("a[data-tab]").forEach(function(a){ a.addEventListener("click", function(){ setTab(a.dataset.tab); }); });
+  tabsEl.addEventListener("click", function(e){ if (e.target.dataset.tab) setTab(e.target.dataset.tab); });
+  document.querySelectorAll("[data-cat]").forEach(function(el){
+    el.addEventListener("click", function(){ setTab(el.dataset.cat); if (el.tagName === "BUTTON") document.getElementById("shelf").scrollIntoView({ behavior:"smooth" }); });
+  });
   render();
 
-  // --- Hero slider ---
+  // ---------- Category tiles ----------
+  var catGrid = document.getElementById("cat-grid");
+  catGrid.innerHTML = CATS.filter(function(c){ return c.art; }).map(function(c){
+    var n = PRODUCTS.filter(function(p){ return p.cat === c.key; }).length;
+    return '<button class="cat" data-go="' + c.key + '">' + c.art + '<h3>' + c.label + '</h3><span>' + n + ' item' + (n === 1 ? '' : 's') + '</span></button>';
+  }).join("");
+  catGrid.addEventListener("click", function(e){
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    setTab(b.dataset.go); document.getElementById("shelf").scrollIntoView({ behavior:"smooth" });
+  });
+
+  // ---------- Hero slider ----------
   var slides = document.querySelectorAll(".slide"), dots = document.querySelectorAll(".dot"), s = 0, timer;
   function show(i){
     s = (i + slides.length) % slides.length;
@@ -421,52 +543,39 @@
   hero.addEventListener("mouseleave", auto);
   auto();
 
-  // --- Mobile menu ---
+  // ---------- Mobile menu ----------
   var burger = document.querySelector(".burger"), nav = document.getElementById("main-nav");
   burger.addEventListener("click", function(){ var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
   nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }); });
 
-  // --- Search ---
+  // ---------- Search ----------
   var search = document.getElementById("search"), input = document.getElementById("search-input"), results = document.getElementById("results"), hint = document.getElementById("hint");
-  var ALL = DATA.merch;
   function openSearch(){ search.classList.add("open"); input.value = ""; results.innerHTML = ""; hint.style.display = "block"; setTimeout(function(){ input.focus(); }, 30); }
   function closeSearch(){ search.classList.remove("open"); }
   document.getElementById("open-search").addEventListener("click", openSearch);
   document.getElementById("close-search").addEventListener("click", closeSearch);
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") { closeSearch(); closeCart(); }
     if (e.key === "/" && !search.classList.contains("open") && document.activeElement.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
   });
   input.addEventListener("input", function(){
     var q = input.value.trim().toLowerCase();
     hint.style.display = q ? "none" : "block";
     if (!q) { results.innerHTML = ""; return; }
-    var hits = ALL.filter(function(p){ return (p.name + " " + p.price + " " + p.tags + " " + p.via).toLowerCase().indexOf(q) > -1; });
+    var hits = PRODUCTS.filter(function(p){ return (p.name + " " + p.cat).toLowerCase().indexOf(q) > -1; });
     results.innerHTML = hits.length ? hits.map(function(p){
-      return '<a href="' + p.href + '" target="_blank" rel="noopener noreferrer">' + p.name + ' — ' + p.price + '<span>' + p.via + ' ↗</span></a>';
+      return '<button data-add="' + p.id + '">' + p.name + '<span>' + fmt.format(p.price) + ' · Add to cart</span></button>';
     }).join("") : '<div class="hint" style="display:block">No results.</div>';
   });
+  results.addEventListener("click", function(e){
+    var b = e.target.closest("[data-add]"); if (!b) return;
+    add(b.dataset.add); closeSearch(); openCart();
+  });
 
-  // --- Copy / share ---
-  var toast = document.getElementById("toast"), tt;
-  function say(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
-  function copy(text, msg){
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ say(msg); }, function(){ fb(text, msg); });
-    else fb(text, msg);
-  }
-  function fb(text, msg){
-    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); say(msg); } catch(e){ say(text); }
-    document.body.removeChild(ta);
-  }
-  document.getElementById("copy-page").addEventListener("click", function(){ copy(location.href.split("#")[0], "Page link copied"); });
-  document.getElementById("copy-donate").addEventListener("click", function(){ copy(ACT, "Donate link copied"); });
-  var ns = document.getElementById("native-share");
-  if (navigator.share) { ns.hidden = false; ns.addEventListener("click", function(){ navigator.share({ title: document.title, text: "Support Zohran Mamdani on the official donate page:", url: ACT }).catch(function(){}); }); }
+  // ---------- Note ----------
+  document.getElementById("note-x").addEventListener("click", function(){ document.getElementById("note").style.display = "none"; });
 
-  // --- Fan tag ---
-  document.getElementById("fan-tag-x").addEventListener("click", function(){ document.getElementById("fan-tag").style.display = "none"; });
+  renderCart();
 })();
 </script>
 </body>

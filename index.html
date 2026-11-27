@@ -74,6 +74,14 @@
   .card .img{background:var(--grey);aspect-ratio:300/375;display:grid;place-items:center;overflow:hidden}
   .card .img svg{width:72%;height:auto;transition:transform .5s ease}
   .card:hover .img svg{transform:scale(1.05)}
+  .card .img{position:relative}
+  .card .ov{position:absolute;inset:0;background:rgba(168,143,108,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;opacity:0;transition:opacity .3s ease}
+  .card:hover .ov,.card:focus-visible .ov{opacity:1}
+  .card .ov .on{font-size:17px;letter-spacing:.02em;font-weight:400}
+  .card .ov .op{font-size:15px}
+  .card .ov .ob{background:#fff;color:var(--gold-dk);border:1px solid #fff;font-weight:700;font-size:14px;text-transform:uppercase;padding:11px 16px;transition:background .2s,color .2s}
+  .card .ov .ob:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media (hover:none){.card .ov{display:none}}
   .card .name{margin-top:16px;font-size:16px;letter-spacing:.03em;font-weight:300}
   .card .price{margin-top:6px;font-size:14px;color:var(--muted)}
   .card .via{display:block;margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dk);font-weight:700}
@@ -356,10 +364,10 @@
 
   var DATA = {
     merch: [
-      {name:"Mayor Zohran Mamdani Mug", price:"$10.00", via:"NYC CityStore", href:STORE + "/products/mayor-zohran-mamdani-mug", art:ART.mug, tags:"mug cup"},
-      {name:"Mayor's Office Cufflinks", price:"$38.00", via:"NYC CityStore", href:STORE + "/products/mayors-cufflinks-22002", art:ART.cufflinks, tags:"cufflinks gold"},
-      {name:"Office of the Mayor", price:"Collection", via:"NYC CityStore", href:STORE + "/collections/office-of-the-mayor", art:ART.hall, tags:"collection mayor"},
-      {name:"All of CityStore", price:"Browse", via:"NYC CityStore", href:STORE + "/", art:ART.bag, tags:"store shop city"}
+      {name:"Mayor Zohran Mamdani Mug", price:"$10.00", via:"NYC CityStore", cta:"Shop on CityStore", href:STORE + "/products/mayor-zohran-mamdani-mug", art:ART.mug, tags:"mug cup"},
+      {name:"Mayor's Office Cufflinks", price:"$38.00", via:"NYC CityStore", cta:"Shop on CityStore", href:STORE + "/products/mayors-cufflinks-22002", art:ART.cufflinks, tags:"cufflinks gold"},
+      {name:"Office of the Mayor", price:"Collection", via:"NYC CityStore", cta:"View Collection", href:STORE + "/collections/office-of-the-mayor", art:ART.hall, tags:"collection mayor"},
+      {name:"All of CityStore", price:"Browse", via:"NYC CityStore", cta:"Browse CityStore", href:STORE + "/", art:ART.bag, tags:"store shop city"}
     ]
   };
 
@@ -370,7 +378,8 @@
   function render(){
     track.innerHTML = DATA[current].map(function(p){
       return '<a class="card" href="' + p.href + '" target="_blank" rel="noopener noreferrer">'
-        + '<div class="img">' + p.art + '</div>'
+        + '<div class="img">' + p.art
+        + '<div class="ov"><div class="on">' + p.name + '</div><div class="op">' + p.price + '</div><span class="ob">' + p.cta + ' ↗</span></div></div>'
         + '<div class="name">' + p.name + '</div>'
         + '<div class="price">' + p.price + '</div>'
         + '<span class="via">' + p.via + ' ↗</span></a>';
